@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { images, type ImageKey } from "@/lib/images";
 import { IconBox } from "./Icon";
 
@@ -18,12 +18,23 @@ export function PageHero({
   icon?: string;
   cta?: { label: string; href: string };
 }) {
+  // getImageProps gives us the srcSet so the <link rel="preload"> carries the
+  // exact responsive variants AND fetchpriority=high — Lighthouse's LCP
+  // discovery check wants both on the preload request itself.
+  const img = image
+    ? getImageProps({ src: images[image].file, alt: "", fill: true, quality: 60, sizes: "100vw", loading: "eager", fetchPriority: "high" }).props
+    : null;
+
   return (
     <header className="p-hero">
-      {image && (
-        <div className="tint-img">
-          <Image src={images[image].file} alt="" fill priority sizes="100vw" />
-        </div>
+      {img && (
+        <>
+          <link rel="preload" as="image" imageSrcSet={img.srcSet} imageSizes="100vw" fetchPriority="high" />
+          <div className="tint-img">
+            {/* eslint-disable-next-line @next/next/no-img-element -- via getImageProps */}
+            <img {...img} />
+          </div>
+        </>
       )}
       {!image && <div className="aurora" aria-hidden="true" />}
       <div className="wrap" style={{ position: "relative", zIndex: 2, width: "100%" }}>

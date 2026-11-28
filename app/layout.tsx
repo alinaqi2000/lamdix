@@ -19,13 +19,15 @@ const serif = Instrument_Serif({
   style: "italic",
   variable: "--font-serif",
   display: "swap",
+  preload: false,
 });
 
 const outfit = Outfit({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: "700",
   variable: "--font-wordmark",
   display: "swap",
+  preload: false,
 });
 
 const manrope = Manrope({

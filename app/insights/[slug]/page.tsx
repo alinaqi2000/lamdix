@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { articles, getArticle, relatedArticles } from "@/lib/articles";
@@ -33,6 +33,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const a = getArticle(slug);
   if (!a) notFound();
   const cover = images[a.cover];
+  const coverImg = getImageProps({ src: cover.file, alt: cover.alt, fill: true, sizes: "100vw", loading: "eager", fetchPriority: "high" }).props;
   const related = relatedArticles(a);
 
   const jsonLd = articleJsonLd(a, cover);
@@ -50,7 +51,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </header>
       <div className="wrap">
         <div className="article-cover">
-          <span className="tint-img"><Image src={cover.file} alt={cover.alt} fill priority sizes="100vw" /></span>
+          <link rel="preload" as="image" imageSrcSet={coverImg.srcSet} imageSizes="100vw" fetchPriority="high" />
+          <span className="tint-img"><img {...coverImg} /></span>
         </div>
       </div>
       <div className="wrap article-layout">

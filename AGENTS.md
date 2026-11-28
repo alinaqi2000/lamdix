@@ -5,6 +5,9 @@
 - Install: `bun install --frozen-lockfile`
 - Dev: `bun run dev` · Build: `bun run build` · Typecheck: `bun run typecheck` · Tests: `bun test`
 - Browser checks: `bun run test:browser` (full smoke, `TEST_BASE_URL` override) · `bun scripts/regression.ts` (focused visual/no-JS regressions); screenshots land in gitignored `artifacts/`
+- Perf checks: `bun run pagespeed` (local Lighthouse — the PSI engine — against
+  `TEST_BASE_URL` or lamdix.com; PSI API needs no key but its free tier is
+  often exhausted) · `bun run crawl` (fetch-based SEO crawl)
 - Note: the shared bun cache has a root-owned corrupt entry; if
   `@swc/helpers` fails to copy, install with
   `BUN_INSTALL_CACHE_DIR=$PWD/.bun-cache bun install`.
@@ -19,6 +22,12 @@
   `@lineiconshq/free-icons`), named tree-shaken imports. No emoji icons.
 - Hero sculpture (`components/LambdaSculpture.tsx`) is a conceptual system
   graphic — it is NOT client work or portfolio evidence.
+- `Hero3DLoader` serves the static poster to `prefers-reduced-motion` AND to
+  software-GL rasterizers (SwiftShader/llvmpipe — VMs, no GPU accel, lab envs);
+  `?glcapture=1` forces the canvas for visual checks.
+- LCP images use `getImageProps` + manual `<link rel="preload" fetchpriority>`;
+  `next/image` `priority` is deprecated — `preload` alone can't carry
+  fetchpriority. `images.qualities` whitelists 60+75; AVIF enabled.
 
 ## Content rules
 

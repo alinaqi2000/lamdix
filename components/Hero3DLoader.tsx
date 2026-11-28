@@ -8,6 +8,25 @@ const LambdaMark3D = dynamic(() => import("./LambdaMark3D").then((m) => m.Lambda
 
 type Frameloop = "always" | "never";
 
+// Devices stuck on a software GL rasterizer (VMs, no GPU accel, headless lab
+// environments) can't afford a continuous WebGL render loop — they get the
+// static poster instead. Same treatment as prefers-reduced-motion.
+function isSoftwareGL(): boolean {
+  // ?glcapture=1 is the visual-check escape hatch: force the canvas on even
+  // under software GL so screenshots can capture it.
+  if (typeof window !== "undefined" && window.location.search.includes("glcapture=1")) return false;
+  try {
+    const c = document.createElement("canvas");
+    const gl = (c.getContext("webgl") || c.getContext("experimental-webgl")) as WebGLRenderingContext | null;
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    return /swiftshader|llvmpipe|softpipe|software raster|basic render|angle \(google/i.test(renderer);
+  } catch {
+    return true;
+  }
+}
+
 export function Hero3DLoader() {
   const [active, setActive] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -17,7 +36,7 @@ export function Hero3DLoader() {
   const onScreen = useRef(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSoftwareGL()) {
       setReduced(true);
       return;
     }
