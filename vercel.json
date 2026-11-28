@@ -2,5 +2,13 @@
   "framework": "nextjs",
   "bunVersion": "1.x",
   "installCommand": "bun install --frozen-lockfile",
-  "buildCommand": "bun run build"
+  "buildCommand": "bun run build",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.lamdix.com" }],
+      "destination": "https://lamdix.com/:path*",
+      "permanent": true
+    }
+  ]
 }

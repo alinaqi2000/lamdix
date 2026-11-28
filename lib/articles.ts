@@ -10,7 +10,12 @@ export type Article = {
   cover: ImageKey;
   title: string;
   description: string;
+  /** ISO publish date. */
   date: string;
+  /** ISO date of the last substantive update — set only on a real revision. */
+  updated?: string;
+  /** Service slugs this article relates to — drives related-reading picks. */
+  services: string[];
   intro: string[];
   sections: ArticleSection[];
 };
@@ -23,6 +28,7 @@ export const articles: Article[] = [
     description:
       "The gap between an impressive AI demo and a production agent is engineering: evaluation, tool scoping, handoff, and monitoring. A practical checklist.",
     date: "2026-10-29",
+    services: ["ai-agents-and-chatbots"],
       intro: [
       "An impressive demo does not establish that an agent is ready for real users. Production introduces incomplete data, unexpected requests, and operational failures no script anticipated. The model was never the hard part — everything around it is.",
       "This checklist covers the engineering disciplines that separate a demo from a system you can trust in front of customers. None of it is exotic; all of it is skipped more often than it should be.",
@@ -74,6 +80,7 @@ export const articles: Article[] = [
     description:
       "Voice agents work when callers know what they're talking to, can reach a human, and the recording and outbound rules are designed in — not patched on.",
     date: "2026-10-29",
+    services: ["voice-ai-and-calling-agents", "customer-support"],
       intro: [
       "The difference between a voice agent callers tolerate and one they hang up on is rarely the speech model. It is whether the system was honest from the first second, and whether reaching a human was designed as a core path rather than an afterthought.",
       "Two disciplines make or break a voice deployment: handoff design and consent handling. Both are engineering problems with legal edges, and both deserve attention before the first call is placed.",
@@ -125,6 +132,7 @@ export const articles: Article[] = [
     description:
       "When to buy, when to build, and how to tell the difference — a decision framework based on where your process is the product.",
     date: "2026-10-29",
+    services: ["custom-software-development"],
       intro: [
       "'Should we build this or buy it?' is usually asked too late — after the spreadsheet workaround has calcified into process, or after a custom build is halfway to recreating a commodity tool. The question deserves a framework, not a gut call.",
       "Here is the one we use. It is not complicated, and its honest application frequently recommends not building software — which is exactly why it works.",
@@ -175,6 +183,7 @@ export const articles: Article[] = [
     description:
       "Support conversations hold valuable customer data — if it reaches the CRM. How to wire support and CRM so the data is structured, consented, and usable.",
     date: "2026-10-29",
+    services: ["customer-support", "custom-software-development"],
       intro: [
       "Every support conversation contains information sales wants and product needs: what broke, what confused, what almost churned. Too often that data dies in a ticket queue — summarized by nobody and visible nowhere.",
       "Connecting support to the CRM sounds like an integration task. It is mostly a data-design task — deciding what is worth recording, in what structure, under whose rules — with a modest amount of plumbing on top.",
@@ -221,4 +230,17 @@ export const articles: Article[] = [
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);
+}
+
+/**
+ * Related reading: articles sharing at least one `services` slug first,
+ * then the most recent others, up to `count`.
+ */
+export function relatedArticles(article: Article, count = 2): Article[] {
+  const others = articles.filter((x) => x.slug !== article.slug);
+  const topical = others.filter((x) => x.services.some((s) => article.services.includes(s)));
+  const rest = others
+    .filter((x) => !topical.includes(x))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return [...topical, ...rest].slice(0, count);
 }

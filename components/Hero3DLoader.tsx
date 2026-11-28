@@ -45,13 +45,24 @@ export function Hero3DLoader() {
     };
   }, []);
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 760;
-  const poster = isMobile ? "/images/hero-poster-mobile.webp" : "/images/hero-poster.webp";
   const frameloop: Frameloop = reduced ? "never" : fl;
 
   return (
     <div className="hero-bg" ref={ref} aria-hidden="true" data-frameloop={frameloop}>
-      <img src={poster} alt="" className="hero-poster" />
+      {/* Server-stable responsive poster — no viewport sniffing, no hydration
+          mismatch, and mobile never fetches the desktop asset. */}
+      <picture>
+        <source media="(max-width: 760px)" srcSet="/images/hero-poster-mobile.webp" />
+        <img
+          src="/images/hero-poster.webp"
+          alt=""
+          className="hero-poster"
+          width={1920}
+          height={1200}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
       {!reduced && active && <div className={ready ? "hero-canvas on" : "hero-canvas"}><Hero3D frameloop={frameloop} /><LambdaMark3D /></div>}
     </div>
   );

@@ -1,5 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Wordmark } from "@/components/Logo";
+
+// Error pages must not look indexable: no canonical (nothing to consolidate to)
+// and an explicit noindex so the 404's metadata doesn't leak a home canonical.
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

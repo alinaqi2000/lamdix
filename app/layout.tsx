@@ -69,7 +69,6 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   alternates: {
-    canonical: "/",
     types: { "application/rss+xml": [{ url: "/insights/feed.xml", title: "Lamdix Insights" }] },
   },
   verification: {

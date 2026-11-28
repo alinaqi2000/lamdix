@@ -3,11 +3,9 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getIndustry, industries } from "@/lib/industries";
-import { services } from "@/lib/services";
 import { serviceExtras } from "@/lib/serviceExtras";
-import { images } from "@/lib/images";
-import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
+import { industryJsonLd } from "@/lib/schema";
 import { IconBox } from "@/components/Icon";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
@@ -20,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const i = getIndustry(slug);
   if (!i) return {};
-  return pageMetadata(`${i.title} — Industry Solutions`, i.short, `/industries/${i.slug}`);
+  return pageMetadata(`${i.title} — Industry Solutions`, i.short, `/industries/${i.slug}`, { ogImageFile: true });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,15 +26,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const ind = getIndustry(slug);
   if (!ind) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Industries", item: `${site.url}/industries` },
-      { "@type": "ListItem", position: 3, name: ind.title, item: `${site.url}/industries/${ind.slug}` },
-    ],
-  };
+  const jsonLd = industryJsonLd(ind.title, ind.slug);
 
   return (
     <>

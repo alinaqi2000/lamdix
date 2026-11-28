@@ -11,7 +11,9 @@
     "start": "bun --bun next start",
     "test": "bun test",
     "typecheck": "bun --bun tsc --noEmit",
-    "test:browser": "bun scripts/smoke.ts"
+    "test:browser": "bun scripts/smoke.ts",
+    "crawl": "bun scripts/crawl.ts",
+    "indexnow": "bun scripts/submit-indexnow.ts"
   },
   "dependencies": {
     "@lineiconshq/free-icons": "1.0.7",

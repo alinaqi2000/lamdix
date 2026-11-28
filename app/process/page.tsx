@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/lib/site";
+import { processJsonLd } from "@/lib/schema";
 import { Icon, IconBox } from "@/components/Icon";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
@@ -19,25 +19,7 @@ export const metadata: Metadata = pageMetadata(
 
 
 export default function Process() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "FAQPage",
-        mainEntity: processFaq.map((f) => ({
-          "@type": "Question", name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Process", item: `${site.url}/process` },
-        ],
-      },
-    ],
-  };
+  const jsonLd = processJsonLd(processFaq);
 
   return (
     <>

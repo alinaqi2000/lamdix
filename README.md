@@ -64,8 +64,10 @@ fallback — it never fakes success.
 
 ## After deploy — search & AI discovery
 
-- Add `lamdix.com` in Google Search Console and Bing Webmaster Tools (Bing powers ChatGPT/Copilot search).
-- Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars in Vercel.
-- Submit `/sitemap.xml` in both consoles.
-- Redirect `www.lamdix.com` → `lamdix.com` in Vercel Domains.
+- Add `lamdix.com` in Google Search Console (domain property via DNS preferred) and Bing Webmaster Tools (Bing powers ChatGPT/Copilot search).
+- Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars in Vercel if using meta-tag verification instead.
+- Submit `https://lamdix.com/sitemap.xml` in both consoles; inspect home plus one page per template.
+- Assign `www.lamdix.com` to the project in Vercel → Domains — the `has: host` redirect in `vercel.json` then 301s every www URL to the apex with path and query preserved.
+- Run `bun run indexnow` after content deploys — dry-run by default (prints the payload); `--apply` submits only URLs added/changed since the last run (tracked in gitignored `scripts/.indexnow-state.json`). The IndexNow key file is `public/3c1ee6058c1713a6df03764781303331.txt` — do not rename it without updating `scripts/submit-indexnow.ts`.
+- Run `bun run crawl` as a post-deploy check (`TEST_BASE_URL` to target another host) — verifies sitemap parity, canonicals, descriptions, one h1, robots directives, parseable JSON-LD, and no broken internal links, plus a real 404 with noindex and no canonical.
 - Verify `/llms.txt`, `/llms-full.txt`, and `/insights/feed.xml` return correctly.

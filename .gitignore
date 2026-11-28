@@ -10,3 +10,4 @@ artifacts/
 .bun-cache/
 *.tsbuildinfo
 next-env.d.ts
+scripts/.indexnow-state.json

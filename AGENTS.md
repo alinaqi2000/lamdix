@@ -26,6 +26,36 @@
 - Articles are original editorial content; service pages state honest scope
   constraints. Keep it that way.
 
+## SEO
+
+- Canonical host is the apex `https://lamdix.com`; `vercel.json` 301s `www`
+  (host must also be assigned in Vercel Domains). No global canonical in
+  `app/layout.tsx` — every indexable route declares its own via
+  `pageMetadata()` in `lib/metadata.ts`. `not-found` is `noindex` with no
+  canonical; never give it one.
+- JSON-LD builders live in `lib/schema.ts`. Home defines `Organization
+  @id = {site.url}/#org` and `WebSite @id = {site.url}/#site`; everywhere else
+  references `{ "@id": ORG_ID }` — no inline Organization re-declarations.
+- Sitemap (`app/sitemap.ts`): canonical indexable URLs only, no
+  `priority`/`changefreq`, `lastModified` only with a real date (articles use
+  `updated ?? date`); set `Article.updated` only on substantive edits.
+- Per-route OG images use the `opengraph-image.tsx` file convention +
+  `lib/og.tsx`; routes with one pass `ogImageFile: true` to `pageMetadata` so
+  `/og.png` isn't also emitted. `/og.png` remains the fallback elsewhere.
+- IndexNow: key file `public/3c1ee6058c1713a6df03764781303331.txt` (committed);
+  `bun run indexnow` is dry-run by default, `--apply` submits only URLs
+  added/changed vs `scripts/.indexnow-state.json` (gitignored).
+  `bun run crawl` is the fetch-based post-deploy check (`TEST_BASE_URL`).
+- Tests: `tests/seo.test.ts` covers sitemap/metadata/JSON-LD/robots — extend it
+  when routes or schema change.
+- AI crawlers: `app/robots.ts` explicitly allows every major AI/search agent
+  (OpenAI, Anthropic, Perplexity, Gemini, Meta, Cohere, ByteDance, CCBot, …) —
+  keep the list current when providers add agents. DNS is Cloudflare but
+  **DNS-only** (grey cloud): traffic goes straight to Vercel, so Cloudflare
+  WAF/bot/AI-crawl settings don't apply; Vercel serves all bot UAs with 200.
+- `/llms.txt` and `/llms-full.txt` cover all sitemap URLs; keep in sync when
+  routes are added (tests assert coverage).
+
 ## Contact form security (`app/api/contact/route.ts`, `lib/contact.ts`)
 
 - Same-origin check (request origin must match request URL or `SITE_URL`);

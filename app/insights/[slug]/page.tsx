@@ -2,11 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { articles, getArticle } from "@/lib/articles";
+import { articles, getArticle, relatedArticles } from "@/lib/articles";
 import { images } from "@/lib/images";
-import { site } from "@/lib/site";
 import { fmtDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
+import { articleJsonLd } from "@/lib/schema";
 import { CtaBand } from "@/components/CtaBand";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { Icon } from "@/components/Icon";
@@ -19,7 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) return {};
-  return pageMetadata(a.title, a.description, `/insights/${a.slug}`, a.date);
+  return pageMetadata(a.title, a.description, `/insights/${a.slug}`, {
+    published: a.date,
+    updated: a.updated,
+    ogImageFile: true,
+  });
 }
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -29,33 +33,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const a = getArticle(slug);
   if (!a) notFound();
   const cover = images[a.cover];
-  const related = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
+  const related = relatedArticles(a);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        headline: a.title,
-        description: a.description,
-        datePublished: a.date,
-        dateModified: a.date,
-        image: `${site.url}${cover.file}`,
-        inLanguage: "en",
-        author: { "@type": "Organization", name: "Lamdix Editorial", url: site.url },
-        publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png` } },
-        mainEntityOfPage: `${site.url}/insights/${a.slug}`,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Insights", item: `${site.url}/insights` },
-          { "@type": "ListItem", position: 3, name: a.title, item: `${site.url}/insights/${a.slug}` },
-        ],
-      },
-    ],
-  };
+  const jsonLd = articleJsonLd(a, cover);
 
   return (
     <>

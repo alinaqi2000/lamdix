@@ -13,7 +13,7 @@ import { serviceExtras } from "@/lib/serviceExtras";
 import { industries } from "@/lib/industries";
 import { articles } from "@/lib/articles";
 import { images } from "@/lib/images";
-import { site } from "@/lib/site";
+import { homeJsonLd } from "@/lib/schema";
 import { fmtDate } from "@/lib/format";
 
 export const metadata: Metadata = pageMetadata(
@@ -38,13 +38,7 @@ const principles = [
 
 const marquee = ["Custom Software", "AI Agents", "Voice AI", "Calling Campaigns", "Customer Support", "Cloud Engineering", "APIs & Integrations", "Product Design"];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": `${site.url}/#org`, name: site.name, url: site.url, email: site.email, description: site.description, logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png`, width: 512, height: 512 }, contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, availableLanguage: ["en"] }, knowsAbout: [...services.map((s) => s.title), "AI agents", "Voice AI", "Customer support automation"] },
-    { "@type": "WebSite", "@id": `${site.url}/#site`, url: site.url, name: site.name, description: site.description, publisher: { "@id": `${site.url}/#org` }, inLanguage: "en" },
-  ],
-};
+const jsonLd = homeJsonLd();
 
 const bentoImgs = ["coderDesk", "circuitMacro", "headsetDim", "cableNetwork", "headsetLaptop", "dataCenter"] as const;
 

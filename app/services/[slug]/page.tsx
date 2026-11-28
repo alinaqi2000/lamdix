@@ -5,9 +5,8 @@ import { notFound } from "next/navigation";
 import { getService, services } from "@/lib/services";
 import { serviceExtras } from "@/lib/serviceExtras";
 import { getArticle } from "@/lib/articles";
-import { images } from "@/lib/images";
-import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
+import { serviceJsonLd } from "@/lib/schema";
 import { Icon, IconBox } from "@/components/Icon";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
@@ -20,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMetadata(s.title, s.short, `/services/${s.slug}`);
+  return pageMetadata(s.title, s.short, `/services/${s.slug}`, { ogImageFile: true });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -30,34 +29,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const ex = serviceExtras[slug];
   const related = s.related.map((r) => getService(r.slug)!).filter(Boolean);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        name: s.title,
-        description: s.short,
-        provider: { "@type": "Organization", name: site.name, url: site.url },
-        url: `${site.url}/services/${s.slug}`,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
-          { "@type": "ListItem", position: 3, name: s.title, item: `${site.url}/services/${s.slug}` },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: ex.faq.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  };
+  const jsonLd = serviceJsonLd(s, ex.faq);
 
   return (
     <>
