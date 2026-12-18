@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 const isPreview = process.env.VERCEL_ENV === "preview";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     root: path.resolve(import.meta.dirname),
   },
