@@ -9,8 +9,6 @@ export const TURNSTILE_TOKEN_MAX = 2048;
 export const SERVICE_ENUM = [
   "custom-software-development",
   "ai-agents-and-chatbots",
-  "voice-ai-and-calling-agents",
-  "calling-campaigns",
   "customer-support",
   "cloud-and-product-engineering",
   "not-sure",
@@ -18,10 +16,10 @@ export const SERVICE_ENUM = [
 
 export const BUDGET_ENUM = [
   "",
-  "under-25k",
-  "25k-75k",
-  "75k-150k",
-  "over-150k",
+  "under-1k",
+  "1k-5k",
+  "5k-25k",
+  "over-25k",
   "ongoing",
 ] as const;
 

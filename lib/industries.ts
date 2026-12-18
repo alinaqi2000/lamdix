@@ -47,17 +47,17 @@ export const industries: Industry[] = [
     ],
     challenges: [
       { icon: "Shield2Solid", title: "Sensitive data by default", body: "Nearly every field can be health-adjacent; minimization and access control are design inputs, not afterthoughts." },
-      { icon: "Telephone1Solid", title: "Phones still dominate", body: "Appointments, reminders, and follow-ups run on calls — where coverage and tone both matter." },
+      { icon: "ChatBubble2Solid", title: "Communication load", body: "Appointments, reminders, and follow-ups arrive across channels at all hours — coverage and tone both matter." },
       { icon: "User4Solid", title: "Escalation without failure", body: "A confused or distressed caller must reach a person fast — handoff paths are clinical-safety relevant." },
     ],
     build: [
-      { title: "Scheduling & reminders", body: "Voice and messaging agents that book, confirm, and remind with disclosed automation and clean opt-outs.", service: "voice-ai-and-calling-agents" },
+      { title: "Scheduling & reminders", body: "Chat and messaging agents that book, confirm, and remind with disclosed automation and clean opt-outs.", service: "ai-agents-and-chatbots" },
       { title: "Patient portals & tools", body: "Accessible booking and intake software integrated with existing systems.", service: "custom-software-development" },
       { title: "Front-desk augmentation", body: "AI first-line for routine questions, humans for anything sensitive.", service: "customer-support" },
     ],
     considerations: [
       "Health-data rules vary by jurisdiction (HIPAA, GDPR, local equivalents). We design for privacy and disclosure; legal review of your obligations stays with you.",
-      "Voice agents in healthcare contexts should always disclose automation and offer a human path — we will not build otherwise.",
+      "Automated patient communication should always disclose automation and offer a human path — we will not build otherwise.",
     ],
   },
   {
@@ -72,7 +72,7 @@ export const industries: Industry[] = [
     challenges: [
       { icon: "Locked1Solid", title: "Security & auditability", body: "Access control, logging, and least-privilege tooling need to be provable, not assumed." },
       { icon: "Calculator1Solid", title: "Accuracy-critical answers", body: "An AI agent that improvises a financial figure is worse than no agent; evaluation sets the bar." },
-      { icon: "Locked2Solid", title: "Fraud & abuse surface", body: "Voice and chat channels are attack surfaces — verification and rate limits are part of the design." },
+      { icon: "Locked2Solid", title: "Fraud & abuse surface", body: "Chat and messaging channels are attack surfaces — verification and rate limits are part of the design." },
     ],
     build: [
       { title: "Secure application builds", body: "Account portals, onboarding flows, and API integrations with testable security posture.", service: "custom-software-development" },
@@ -95,17 +95,17 @@ export const industries: Industry[] = [
     ],
     challenges: [
       { icon: "MapPin5Solid", title: "Fragmented data", body: "Status lives across carriers, telematics, and spreadsheets — one view is the whole product." },
-      { icon: "Alarm1Solid", title: "Exception handling", body: "Delays and missed windows generate calls; most are answerable automatically if the data is connected." },
+      { icon: "Alarm1Solid", title: "Exception handling", body: "Delays and missed windows generate status questions; most are answerable automatically if the data is connected." },
       { icon: "Code1Solid", title: "Legacy under load", body: "Core systems are old, load-bearing, and cannot be swapped mid-operation." },
     ],
     build: [
       { title: "Tracking & dispatch tooling", body: "Unified status views, exception queues, and integrations across carrier systems.", service: "custom-software-development" },
-      { title: "Status calls & notifications", body: "Voice and message agents that answer ETAs and capture proof-of-delivery details.", service: "voice-ai-and-calling-agents" },
+      { title: "Status questions & notifications", body: "Chat and messaging agents that answer ETAs and capture proof-of-delivery details.", service: "ai-agents-and-chatbots" },
       { title: "Legacy modernization", body: "Incrementally replacing fragile systems without stopping the operation.", service: "cloud-and-product-engineering" },
     ],
     considerations: [
       "Carrier API quality varies wildly — integration scope depends on what partners actually expose.",
-      "Automated outbound calls to drivers and customers need the same consent discipline as any outbound program.",
+      "Automated messages to drivers and customers need a lawful basis and working opt-outs, like any automated outreach.",
     ],
   },
   {
@@ -123,12 +123,12 @@ export const industries: Industry[] = [
       { icon: "Home2Solid", title: "Listing data chaos", body: "Feeds from portals, CRMs, and spreadsheets disagree on price, status, and availability." },
     ],
     build: [
-      { title: "Inquiry response agents", body: "Voice and chat agents that capture requirements, answer listing questions, and book viewings.", service: "voice-ai-and-calling-agents" },
-      { title: "Lead qualification campaigns", body: "Structured outreach that qualifies and schedules while your agents close.", service: "calling-campaigns" },
+      { title: "Inquiry response agents", body: "Chat agents that capture requirements, answer listing questions, and book viewings around the clock.", service: "ai-agents-and-chatbots" },
+      { title: "Lead qualification flows", body: "Instant-response qualification that captures details and schedules viewings while your agents close.", service: "customer-support" },
       { title: "Listing & CRM systems", body: "Platforms that reconcile listing data and keep every inquiry attached to a record.", service: "custom-software-development" },
     ],
     considerations: [
-      "Automated calls and messages to leads require a lawful basis and working opt-outs — we design for it, you confirm the rules for your market.",
+      "Automated messages to leads require a lawful basis and working opt-outs — we design for it, you confirm the rules for your market.",
       "Listing data from third-party portals comes with terms of use; integrations are scoped to what is permitted.",
     ],
   },

@@ -27,7 +27,7 @@ export function GET() {
     "",
     `- [About](${site.url}/about): Who Lamdix is and how the integrated model works`,
     `- [Process](${site.url}/process): Discover, Design, Engineer, Evolve — the engagement arc`,
-    `- [Pricing](${site.url}/pricing): Budget bands, payment handling, and pricing model`,
+    `- [Pricing](${site.url}/pricing): Fixed-price service packages, payment handling, and cancellation`,
     `- [Contact](${site.url}/contact): Start a project or reach the team`,
     `- [Privacy](${site.url}/privacy): Data handling for visitors, customers, and checkout`,
     `- [Terms of Service](${site.url}/terms): Service terms, acceptable use, and customer responsibilities`,

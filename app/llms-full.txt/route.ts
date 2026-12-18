@@ -4,7 +4,7 @@ import { serviceExtras } from "@/lib/serviceExtras";
 import { industries } from "@/lib/industries";
 import { articles } from "@/lib/articles";
 import { phases, processFaq } from "@/lib/process";
-import { budgetRanges } from "@/lib/pricing";
+import { products } from "@/lib/pricing";
 
 export const dynamic = "force-static";
 
@@ -45,12 +45,12 @@ export function GET() {
   out.push("### Process FAQ", ...processFaq.map((f) => `Q: ${f.q}\nA: ${f.a}`), "");
   out.push("## Pricing", `Canonical: ${site.url}/pricing`, "");
   out.push(
-    "Lamdix sells scoped digital services, not one-size-fits-all software licenses. Budget guidance is public; exact scope, deliverables, price, payment schedule, and cancellation terms are confirmed in writing before payment.",
+    "Lamdix sells small fixed-price digital service packages. The exact product and price are displayed before payment; monthly plans can be cancelled anytime. Custom work beyond the packages is scoped and quoted in writing first.",
     "",
-    "Budget bands:",
-    ...budgetRanges.map((b) => `- ${b.label} — ${b.title}: ${b.fit}`),
+    "Packages:",
+    ...products.map((p) => `- ${p.name} — ${p.price} ${p.unit}: ${p.tagline}`),
     "",
-    "Where online checkout is offered for fixed-scope digital services, payment is processed by CREEM as merchant of record. Lamdix does not store card numbers on the website.",
+    "Payment is processed by CREEM as merchant of record. Lamdix does not store card numbers on the website.",
     ""
   );
   out.push("## Privacy Policy", `Canonical: ${site.url}/privacy`, "");

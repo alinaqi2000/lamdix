@@ -9,7 +9,7 @@ import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = pageMetadata(
   "Insights",
-  "Practical notes on production AI agents, voice AI consent, build-vs-buy decisions, and connecting support to your CRM — from the Lamdix practice.",
+  "Practical notes on production AI agents, build-vs-buy decisions, and connecting support to your CRM — from the Lamdix practice.",
   "/insights"
 );
 

@@ -160,11 +160,11 @@ describe("JSON-LD", () => {
 
 describe("related articles", () => {
   test("topical matches by shared service slug come first", () => {
-    const voice = getArticle("voice-ai-human-handoff-consent")!;
-    const related = relatedArticles(voice);
+    const crm = getArticle("connecting-support-to-crm")!;
+    const related = relatedArticles(crm);
     expect(related).toHaveLength(2);
-    expect(related[0].slug).toBe("connecting-support-to-crm"); // shares customer-support
-    expect(related.every((r) => r.slug !== voice.slug)).toBe(true);
+    expect(related[0].slug).toBe("custom-software-vs-saas"); // shares custom-software-development
+    expect(related.every((r) => r.slug !== crm.slug)).toBe(true);
   });
   test("falls back to most recent when nothing shares a service", () => {
     const fake = { ...articles[0], slug: "x", services: ["nonexistent-service"] };

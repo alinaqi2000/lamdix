@@ -36,8 +36,8 @@ export default function About() {
           <p>
             We engineer all three as one system. The software layer creates and
             owns your data. The intelligence layer answers from it and acts
-            through scoped tools. The operations layer — support, voice, outreach —
-            is where that system meets people. Each layer makes the others better.
+            through scoped tools. The operations layer — support, escalation, quality
+            review — is where that system meets people. Each layer makes the others better.
           </p>
           <p>
             Independence matters: we don't resell platforms, take referral fees,

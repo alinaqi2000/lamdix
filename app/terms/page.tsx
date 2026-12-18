@@ -27,7 +27,7 @@ export default function Terms() {
         <h2>The services</h2>
         <p>
           Lamdix provides custom digital services including software development,
-          applied AI systems, voice AI and calling workflows, customer-support
+          applied AI systems and chatbots, customer-support
           operations, cloud engineering, integrations, and related maintenance.
           Unless a written agreement says otherwise, these are professional services
           and configured deliverables — not access to a self-service SaaS product.

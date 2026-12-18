@@ -26,17 +26,17 @@ const faqs = [
   { q: "What does an engagement with Lamdix look like?", a: "Most engagements start with a scoped discovery: we map the problem, the systems involved, and the risks before writing a line of code. From there we work in visible increments — you review real builds, not status reports." },
   { q: "Do you only build new things, or work with what we have?", a: "Both. We build new products and we take on existing systems — modernization, integrations, and maintenance included. We're candid when an existing tool or a simpler approach beats custom work." },
   { q: "How do you handle AI responsibly — data, accuracy, handoff?", a: "Narrowly scoped tool access, retrieval grounded in your content, evaluation sets built from real inputs, and designed human handoff paths. We don't promise accuracy numbers before evaluating on your data." },
-  { q: "What does it cost and how do we start?", a: <>Cost depends on scope — public budget guidance is on the <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing page</Link>, and exact pricing is confirmed in writing before payment. Start with a message through the contact page or an email to contact@lamdix.com, and we&apos;ll respond with honest next steps.</> },
+  { q: "What does it cost and how do we start?", a: <>Standard AI service packages have fixed prices on the <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing page</Link>; custom work is scoped and quoted in writing before payment. Start with a message through the contact page or an email to contact@lamdix.com, and we&apos;ll respond with honest next steps.</> },
 ];
 
 const principles = [
   { icon: "Code1Solid", t: "You own the code", p: "Repositories, infrastructure, and documentation are yours from day one. No lock-in by design." },
   { icon: "Shield2CheckSolid", t: "Evaluated before launch", p: "AI features ship only after they are measured on your real data — not on a demo's promise." },
-  { icon: "User4Solid", t: "Human handoff by design", p: "Automation knows its limits. Every agent and voice flow has a designed path to a person." },
+  { icon: "User4Solid", t: "Human handoff by design", p: "Automation knows its limits. Every agent and workflow has a designed path to a person." },
   { icon: "Locked1Solid", t: "Security by default", p: "Least-privilege access, scoped tools, and honest constraints — stated in writing, not implied." },
 ];
 
-const marquee = ["Custom Software", "AI Agents", "Voice AI", "Calling Campaigns", "Customer Support", "Cloud Engineering", "APIs & Integrations", "Product Design"];
+const marquee = ["Custom Software", "AI Agents", "Chatbots", "Customer Support", "Cloud Engineering", "APIs & Integrations", "Product Design"];
 
 const jsonLd = homeJsonLd();
 
@@ -79,8 +79,8 @@ export default function Home() {
           </div>
           <div className="sys-strip">
             <Link href="/services/custom-software-development" className="sys-seg"><IconBox icon="Code1Solid" size={16} /><span><b>Software</b><span>Apps · APIs · data</span></span></Link>
-            <Link href="/services/ai-agents-and-chatbots" className="sys-seg"><IconBox icon="Gears3Solid" size={16} /><span><b>Intelligence</b><span>Agents · voice · eval</span></span></Link>
-            <Link href="/services/customer-support" className="sys-seg"><IconBox icon="Headphone1Solid" size={16} /><span><b>Operations</b><span>Support · outreach</span></span></Link>
+            <Link href="/services/ai-agents-and-chatbots" className="sys-seg"><IconBox icon="Gears3Solid" size={16} /><span><b>Intelligence</b><span>Agents · retrieval · eval</span></span></Link>
+            <Link href="/services/customer-support" className="sys-seg"><IconBox icon="Headphone1Solid" size={16} /><span><b>Operations</b><span>Support · quality</span></span></Link>
           </div>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function Home() {
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
           {[...marquee, ...marquee].map((m, i) => (
-            <span className="marquee-item" key={i}><IconBox icon={serviceExtras[services[i % 6].slug].icon} size={15} />{m}</span>
+            <span className="marquee-item" key={i}><IconBox icon={serviceExtras[services[i % services.length].slug].icon} size={15} />{m}</span>
           ))}
         </div>
       </div>

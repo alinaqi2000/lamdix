@@ -12,7 +12,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMetadata(
   "Services",
-  "Custom software, AI agents, voice AI, calling campaigns, customer support, and cloud & product engineering — delivered as one connected system.",
+  "Custom software, AI agents & chatbots, customer support, and cloud & product engineering — delivered as one connected system.",
   "/services"
 );
 
@@ -75,7 +75,7 @@ export default function ServicesIndex() {
         </div>
         <p style={{ color: "var(--paper-dim)", fontSize: 14, marginTop: 30, maxWidth: 680 }}>
           Every engagement is scoped and priced in writing before work begins. See the{" "}
-          <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing guide</Link> for public budget bands,
+          <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing page</Link> for fixed-price packages,
           payment handling, and cancellation information.
         </p>
         <div style={{ marginTop: 64 }}><CtaBand /></div>

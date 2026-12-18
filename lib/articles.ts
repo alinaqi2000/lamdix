@@ -74,58 +74,6 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "voice-ai-human-handoff-consent",
-    cover: "headsetDim",
-    title: "Voice AI: getting human handoff and consent right",
-    description:
-      "Voice agents work when callers know what they're talking to, can reach a human, and the recording and outbound rules are designed in — not patched on.",
-    date: "2026-10-29",
-    services: ["voice-ai-and-calling-agents", "customer-support"],
-      intro: [
-      "The difference between a voice agent callers tolerate and one they hang up on is rarely the speech model. It is whether the system was honest from the first second, and whether reaching a human was designed as a core path rather than an afterthought.",
-      "Two disciplines make or break a voice deployment: handoff design and consent handling. Both are engineering problems with legal edges, and both deserve attention before the first call is placed.",
-    ],
-    sections: [
-      {
-        heading: "Disclose automation at the start, every time",
-        paragraphs: [
-          "A voice agent should identify itself as automated within its first sentence. This is partly a legal matter in many jurisdictions and mostly a trust matter: callers who discover mid-call that they have been talking to a machine feel deceived even if the conversation went well.",
-          "Disclosure done well costs little: a plain statement — 'I'm Lamdix's automated assistant' — sets honest expectations from the first second. Designing an agent to pass as human is a liability we advise against entirely.",
-        ],
-      },
-      {
-        heading: "Treat 'speak to a person' as a first-class intent",
-        paragraphs: [
-          "Callers ask for a human in many ways: 'agent', 'person', 'this isn't working', silence, or three failed attempts at the same request. All of these should trigger the same designed path — not a loop back to the main menu.",
-          "A good handoff carries context. The person receiving the call should see what the caller wanted, what was already collected, and what went wrong. A transfer that forces the caller to repeat everything converts a salvageable moment into a lost customer.",
-          "Define what happens when no human is available: a callback offer, a captured message with a real follow-up process, or honest after-hours information. 'Please hold' into a void is the worst outcome — design the fallback explicitly.",
-        ],
-      },
-      {
-        heading: "Recording and transcription have rules",
-        paragraphs: [
-          "Call recording laws vary: some jurisdictions require all-party consent, others one-party. Recording announcements are cheap insurance and often legally necessary — build them in by default rather than checking afterwards.",
-          "Decide retention deliberately. Transcripts and recordings contain personal data; keeping them forever 'just in case' is a liability, not an asset. Set retention periods, restrict access, and document who can listen and why.",
-        ],
-        checklist: [
-          "Automated disclosure within the first sentence of every call",
-          "Multiple escalation triggers: explicit requests, repeated failure, frustration signals",
-          "Warm handoff that passes collected context to the human",
-          "A designed fallback when no human is available",
-          "Recording disclosure and a written retention policy",
-          "Consent verification and opt-out handling for any outbound calling",
-        ],
-      },
-      {
-        heading: "Outbound is a different discipline",
-        paragraphs: [
-          "An inbound call does not by itself establish consent to recording, marketing, or every use of personal data. Define the purpose and obtain the notices or permissions required for each use. Outbound adds more: a lawful basis to dial, quiet hours, do-not-call registries, and automated-dialing consent rules that differ sharply by country and sometimes by state.",
-          "We design outbound systems to check consent status and suppression lists before every dial, not as a batch cleanup. But be clear about the boundary: engineering can enforce the rules; determining which rules apply to your campaign is legal advice, and it is worth getting.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "custom-software-vs-saas",
     cover: "coderDesk",
     title: "Custom software vs. SaaS: an honest decision guide",

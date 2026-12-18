@@ -75,77 +75,9 @@ export const services: Service[] = [
     ],
     related: [
       { slug: "customer-support", label: "Customer Support" },
-      { slug: "voice-ai-and-calling-agents", label: "Voice AI & Calling Agents" },
+      { slug: "custom-software-development", label: "Custom Software Development" },
     ],
     relatedArticles: ["production-ai-agents-checklist", "connecting-support-to-crm"],
-  },
-  {
-    slug: "voice-ai-and-calling-agents",
-    title: "Voice AI & Calling Agents",
-    short:
-      "Inbound call answering, routing, and appointment handling with voice AI — disclosed, recorded responsibly, and always escapable to a human.",
-    intro: [
-      "Phones are still where urgent customers go, and where businesses lose them after hours or at peak load. Voice AI can answer instantly, route correctly, book appointments, and capture details — but only if it is honest about what it is and careful about when it steps aside.",
-      "We build inbound voice agents that identify themselves as automated, handle a defined scope well, and transfer to a person with context intact when the call exceeds that scope. Outbound voice work follows the same discipline plus consent requirements that vary by jurisdiction — we design for compliance, not around it.",
-    ],
-    whenUseful: [
-      "Calls go unanswered outside business hours or during volume spikes.",
-      "Reception staff spend their day on repetitive routing and scheduling calls.",
-      "You need consistent capture of caller details straight into your CRM or ticketing system.",
-      "Outbound appointment reminders or follow-ups consume staff time better spent elsewhere.",
-    ],
-    deliverables: [
-      "Inbound voice agent: greeting with disclosure, intent handling, routing, and appointment booking.",
-      "Human fallback design: transfer rules, warm handoff with context, and after-hours behavior.",
-      "Call recording and transcription with appropriate disclosure and retention settings.",
-      "Integration with your calendar, CRM, or telephony provider.",
-      "Test scenarios covering accents, interruptions, silence, and edge cases before go-live.",
-    ],
-    scope: [
-      "Voice agents announce themselves as automated; we do not build systems meant to pass as human.",
-      "Recording and outbound calls carry legal requirements that differ by region — we flag obligations, but legal review is yours.",
-      "We scope the agent to defined call types. It transfers rather than improvises outside them.",
-      "Telephony carriers and regions vary; we confirm coverage for your numbers before committing to a design.",
-    ],
-    related: [
-      { slug: "calling-campaigns", label: "Calling Campaigns" },
-      { slug: "ai-agents-and-chatbots", label: "AI Agents & Chatbots" },
-    ],
-    relatedArticles: ["voice-ai-human-handoff-consent"],
-  },
-  {
-    slug: "calling-campaigns",
-    title: "Calling Campaigns",
-    short:
-      "Structured outreach programs — lead qualification, appointment setting, and customer follow-up — with consent, opt-outs, and clean CRM data.",
-    intro: [
-      "Outbound calling works when it is a program, not a blast: the right list, a script tested against real conversations, agents (human or AI) who qualify rather than pressure, and data that lands cleanly in your CRM.",
-      "We design and run calling campaigns for lead qualification, appointment setting, and customer outreach. Every program is built around consent status, working opt-out handling, and the calling regulations of the regions you dial. We are not in the robocall business — if the goal is maximum dials at minimum quality, we are the wrong fit.",
-    ],
-    whenUseful: [
-      "Inbound leads sit untouched or get one call and a shrug.",
-      "Your sales team spends selling time on first-touch qualification.",
-      "Existing customers need proactive outreach — renewals, scheduling, reactivation.",
-      "Past campaigns produced appointments but no usable data about why others said no.",
-    ],
-    deliverables: [
-      "Campaign design: list criteria, consent verification, call flow, and qualification rubric.",
-      "Script development and iteration based on recorded-call review.",
-      "Calling execution — AI agents, human callers, or a hybrid, matched to the segment.",
-      "CRM integration: outcomes, notes, and dispositions written back in a usable structure.",
-      "Opt-out and suppression list management that actually works across systems.",
-    ],
-    scope: [
-      "Calling regulations (TCPA, GDPR-adjacent rules, local equivalents) differ by country and state; we design within them, but you own legal compliance and list provenance.",
-      "We require a lawful basis for the numbers we dial — we do not source or scrape contact lists.",
-      "Appointment quality beats appointment count; we report both, honestly.",
-      "We do not run pressure-sales scripts or campaigns designed to outlast opt-outs.",
-    ],
-    related: [
-      { slug: "voice-ai-and-calling-agents", label: "Voice AI & Calling Agents" },
-      { slug: "customer-support", label: "Customer Support" },
-    ],
-    relatedArticles: ["voice-ai-human-handoff-consent"],
   },
   {
     slug: "customer-support",

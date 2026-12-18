@@ -52,7 +52,7 @@ export function homeJsonLd() {
         description: site.description,
         logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png`, width: 512, height: 512 },
         contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, availableLanguage: ["en"] },
-        knowsAbout: [...services.map((s) => s.title), "AI agents", "Voice AI", "Customer support automation"],
+        knowsAbout: [...services.map((s) => s.title), "AI agents", "Customer support automation"],
       },
       {
         "@type": "WebSite",

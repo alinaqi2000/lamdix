@@ -18,7 +18,7 @@ const valid = {
   email: "ada@example.com",
   company: "Analytical Engines",
   service: "custom-software-development",
-  budget: "25k-75k",
+  budget: "1k-5k",
   message: "We need a custom platform for our logistics operation.",
   consent: "yes",
   website: "",

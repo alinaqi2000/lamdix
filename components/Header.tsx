@@ -15,8 +15,6 @@ import { images } from "@/lib/images";
 const MEGA_DESC: Record<string, string> = {
   "custom-software-development": "Web, mobile & enterprise platforms",
   "ai-agents-and-chatbots": "Grounded assistants & tool agents",
-  "voice-ai-and-calling-agents": "Inbound & outbound voice automation",
-  "calling-campaigns": "Consent-first outreach programs",
   "customer-support": "Support ops — humans plus AI",
   "cloud-and-product-engineering": "Cloud, DevOps & product engineering",
 };

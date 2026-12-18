@@ -32,10 +32,10 @@ const TABS = [
     label: "Operations",
     heading: "The customer operations layer",
     body: [
-      "Support, voice, and outreach are where the system meets people. Conversations flow in from every channel, get handled by the right mix of AI and humans, and write their outcomes back to the record.",
+      "Customer support is where the system meets people. Conversations flow in from every channel, get handled by the right mix of AI and humans, and write their outcomes back to the record.",
       "The loop is what matters: operations continuously feeds the intelligence layer better data and the product layer better information about what to fix.",
     ],
-    chips: ["support", "voice", "outreach"],
+    chips: ["support", "messaging", "quality"],
   },
 ] as const;
 
@@ -46,7 +46,7 @@ const PLATES = [
   { id: "software", cy: 304 },
 ];
 const LABELS = [
-  { id: "operations", code: "L03", name: "OPERATIONS", sub: "support · voice · outreach" },
+  { id: "operations", code: "L03", name: "OPERATIONS", sub: "support · messaging · quality" },
   { id: "intelligence", code: "L02", name: "INTELLIGENCE", sub: "agents · retrieval · tools" },
   { id: "software", code: "L01", name: "SOFTWARE", sub: "apps · apis · data" },
 ];
