@@ -13,6 +13,7 @@ export const nav = [
   { label: "Services", href: "/services", mega: true },
   { label: "Industries", href: "/industries" },
   { label: "Process", href: "/process" },
+  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
 ] as const;

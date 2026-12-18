@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
-  "Privacy",
-  "How Lamdix handles the personal data you send us through this website.",
+  "Privacy Policy",
+  "How Lamdix collects, uses, shares, retains, and protects personal information across inquiries, services, and checkout.",
   "/privacy"
 );
 
@@ -13,57 +13,107 @@ export default function Privacy() {
   return (
     <>
       <header className="page-head wrap">
-        <p className="crumb"><Link href="/">Lamdix</Link> / Privacy</p>
-        <h1 className="display">Privacy notice.</h1>
+        <p className="crumb"><Link href="/">Lamdix</Link> / Privacy Policy</p>
+        <h1 className="display">Privacy <em className="serif-em">policy.</em></h1>
       </header>
       <div className="wrap prose" style={{ paddingBottom: 140 }}>
         <p>
-          This notice explains what happens to the personal information you send
-          us through this website. It is written to be accurate and readable —
-          it is not a comprehensive legal document, and it does not create legal
-          guarantees beyond what applicable law already provides.
+          This policy explains how Lamdix handles personal information submitted
+          through this website, received during a service engagement, or connected
+          with an online checkout purchase. Last reviewed: December 2026.
         </p>
 
-        <h2>What we collect</h2>
+        <h2>Information we collect</h2>
         <p>
-          When you use the contact form, we collect what you type into it: your
-          name, email address, company (optional), the service you&apos;re
-          interested in, an optional budget range, and your message. Submitting
-          the form sends this to us by email at {site.email}.
+          When you use the contact form or email us, we collect the information you
+          provide: your name, email address, company, selected service, optional
+          budget range, project details, and any files or information you choose to
+          send later. If you become a customer, we also process operational,
+          billing, project, and support information needed to deliver the service.
+        </p>
+        <p>
+          If you purchase through an online checkout that uses CREEM, CREEM acts as
+          merchant of record and processes the payment, tax, order, and receipt information.
+          Lamdix receives the order and fulfillment information needed to deliver
+          the service; we do not receive or store full card numbers.
         </p>
 
-        <h2>How we use it</h2>
+        <h2>How we use information</h2>
+        <ul className="checklist">
+          <li>responding to inquiries and operating the working relationship that follows;</li>
+          <li>scoping, delivering, supporting, and documenting digital services;</li>
+          <li>processing cancellations, refunds, receipts, and customer-support requests;</li>
+          <li>protecting the website, email systems, accounts, and services from misuse;</li>
+          <li>meeting legal, tax, accounting, and payment-compliance obligations.</li>
+        </ul>
         <p>
-          We use this information for one purpose: to respond to your inquiry and
-          conduct any working relationship that follows. We do not sell it, share
-          it with advertisers, or use it to build marketing profiles.
+          We do not sell personal information, share it with advertisers, or use it
+          to build advertising profiles.
         </p>
 
         <h2>Technical data</h2>
         <p>
-          The site is hosted on Vercel, which processes standard technical data
-          (IP address, browser, request logs) to serve pages and keep the site
-          secure. Form submissions are delivered to us by email via our mailbox
-          provider (Spacemail). If enabled, an optional anti-spam check on the
-          contact form is verified by Cloudflare Turnstile, which processes a
-          verification token. No analytics or advertising trackers are used on
-          this site.
+          The site is hosted on Vercel, which processes standard technical data such
+          as IP address, browser, device, and request logs to serve pages and keep
+          the site secure. Contact-form submissions are delivered by email through
+          our mailbox provider, Spacemail. If enabled, Cloudflare Turnstile verifies
+          an anti-spam token. No analytics or advertising trackers are used on this
+          site.
         </p>
 
-        <h2>Retention &amp; your choices</h2>
+        <h2>Service providers</h2>
         <p>
-          We keep inquiry emails for as long as they are useful to the
-          conversation and a reasonable period after. You may ask us at any time
-          to correct or delete the information you have sent us — email{" "}
-          <a href={`mailto:${site.email}`} style={{ textDecoration: "underline" }}>{site.email}</a>{" "}
-          and we will act on it. Your legal rights over your data depend on the
-          jurisdiction that applies to you; this notice does not limit them.
+          Personal information is shared only with providers that help us operate:
+          hosting, email delivery, spam protection, payment processing, tax and
+          receipt generation, project delivery, and customer support. Depending on
+          the service path, these providers may include Vercel, Spacemail,
+          Cloudflare, and CREEM. Providers are expected to use the information only
+          for the service they provide and under confidentiality or contractual
+          data-protection obligations.
         </p>
 
-        <h2>Changes</h2>
+        <h2>Retention</h2>
         <p>
-          If this notice changes materially we will update this page. Last
-          reviewed: October 2026.
+          Inquiry emails are kept while they are useful to the conversation and for
+          a reasonable period afterward. Customer, invoice, tax, refund, and payment
+          records are kept for the period required for operations, accounting,
+          dispute handling, and legal compliance. We delete or de-identify
+          information when it is no longer needed, unless law or a legitimate
+          dispute requires longer retention.
+        </p>
+
+        <h2>Your choices &amp; rights</h2>
+        <p>
+          You may request access, correction, export, or deletion of personal
+          information you have sent us by emailing{" "}
+          <a href={`mailto:${site.email}`} style={{ textDecoration: "underline" }}>{site.email}</a>.
+          We may need to verify the request and retain limited records where law,
+          tax, fraud prevention, or dispute handling requires it. Your exact rights
+          depend on the jurisdiction that applies to you; this policy does not limit
+          them.
+        </p>
+
+        <h2>International processing</h2>
+        <p>
+          Our service providers may process information in countries other than
+          yours. Where required, cross-border processing is handled using the
+          safeguards provided by those vendors and applicable law.
+        </p>
+
+        <h2>Security</h2>
+        <p>
+          We use least-privilege access, server-side secrets, encrypted transport,
+          anti-spam controls, and limited retention practices appropriate to this
+          website and our service operations. No internet system can be guaranteed
+          secure, but suspected misuse or unauthorized access can be reported to{" "}
+          <a href={`mailto:${site.email}`} style={{ textDecoration: "underline" }}>{site.email}</a>.
+        </p>
+
+        <h2>Changes &amp; contact</h2>
+        <p>
+          If this policy changes materially, this page will be updated. Privacy,
+          access, correction, deletion, billing-data, and support questions:{" "}
+          <a href={`mailto:${site.email}`} style={{ textDecoration: "underline" }}>{site.email}</a>.
         </p>
       </div>
     </>

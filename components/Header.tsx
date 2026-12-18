@@ -258,6 +258,8 @@ export function Header() {
             <a className="contact-mail" href={`mailto:${site.email}`}>{site.email}</a>
             <div className="mo-legal">
               <Link href="/privacy" onClick={() => setOpen(false)}>Privacy</Link>
+              <Link href="/terms" onClick={() => setOpen(false)}>Terms</Link>
+              <Link href="/refund-policy" onClick={() => setOpen(false)}>Refunds</Link>
               <span>© {new Date().getFullYear()} Lamdix</span>
             </div>
           </div>

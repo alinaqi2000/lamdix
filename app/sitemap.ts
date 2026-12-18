@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${site.url}${images[i.image].file}`],
     })),
     { url: `${site.url}/process` },
+    { url: `${site.url}/pricing` },
     { url: `${site.url}/about` },
     { url: `${site.url}/contact` },
     { url: `${site.url}/insights` },
@@ -29,5 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(a.updated ?? a.date),
     })),
     { url: `${site.url}/privacy` },
+    { url: `${site.url}/terms` },
+    { url: `${site.url}/refund-policy` },
   ];
 }

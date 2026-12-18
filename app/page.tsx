@@ -26,7 +26,7 @@ const faqs = [
   { q: "What does an engagement with Lamdix look like?", a: "Most engagements start with a scoped discovery: we map the problem, the systems involved, and the risks before writing a line of code. From there we work in visible increments — you review real builds, not status reports." },
   { q: "Do you only build new things, or work with what we have?", a: "Both. We build new products and we take on existing systems — modernization, integrations, and maintenance included. We're candid when an existing tool or a simpler approach beats custom work." },
   { q: "How do you handle AI responsibly — data, accuracy, handoff?", a: "Narrowly scoped tool access, retrieval grounded in your content, evaluation sets built from real inputs, and designed human handoff paths. We don't promise accuracy numbers before evaluating on your data." },
-  { q: "What does it cost and how do we start?", a: "Cost depends on scope — we price defined work, not vague retainers. Start with a message through the contact page or an email to contact@lamdix.com, and we'll respond with honest next steps." },
+  { q: "What does it cost and how do we start?", a: <>Cost depends on scope — public budget guidance is on the <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing page</Link>, and exact pricing is confirmed in writing before payment. Start with a message through the contact page or an email to contact@lamdix.com, and we&apos;ll respond with honest next steps.</> },
 ];
 
 const principles = [

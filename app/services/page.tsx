@@ -73,6 +73,11 @@ export default function ServicesIndex() {
             </div>
           ))}
         </div>
+        <p style={{ color: "var(--paper-dim)", fontSize: 14, marginTop: 30, maxWidth: 680 }}>
+          Every engagement is scoped and priced in writing before work begins. See the{" "}
+          <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing guide</Link> for public budget bands,
+          payment handling, and cancellation information.
+        </p>
         <div style={{ marginTop: 64 }}><CtaBand /></div>
       </section>
     </>

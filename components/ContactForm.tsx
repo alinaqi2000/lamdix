@@ -2,19 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/services";
+import { budgetOptions } from "@/lib/pricing";
 
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 type FieldErrors = Record<string, string>;
-
-const BUDGETS = [
-  { value: "", label: "Select a range (optional)" },
-  { value: "under-25k", label: "Under $25k" },
-  { value: "25k-75k", label: "$25k – $75k" },
-  { value: "75k-150k", label: "$75k – $150k" },
-  { value: "over-150k", label: "Over $150k" },
-  { value: "ongoing", label: "Ongoing / retainer" },
-];
 
 declare global {
   interface Window {
@@ -219,7 +211,7 @@ export function ContactForm() {
           <div className="field half">
             <label htmlFor="f-budget">Budget</label>
             <select id="f-budget" name="budget" aria-invalid={!!errors.budget} aria-describedby={describedBy("budget")}>
-              {BUDGETS.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
+              {budgetOptions.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
             </select>
             {err("budget")}
           </div>
@@ -251,7 +243,7 @@ export function ContactForm() {
               aria-invalid={!!errors.consent} aria-describedby={describedBy("consent")} />
             <label htmlFor="f-consent">
               I agree to Lamdix storing and processing the details I submit so the team can respond to my inquiry. See the{" "}
-              <a href="/privacy">privacy notice</a>.
+              <a href="/privacy">privacy policy</a>.
             </label>
           </div>
           {err("consent")}

@@ -62,7 +62,7 @@ export const serviceExtras: Record<string, ServiceExtras> = {
     icon: "Telephone1Solid",
     image: "headsetDim",
     features: [
-      { icon: "Telephone1Solid", title: "Inbound answering", body: "Every call answered instantly — after hours, at peak load, without hold queues." },
+      { icon: "Telephone1Solid", title: "Inbound answering", body: "Call answering designed for immediate pickup — after hours, at peak load, without hold queues." },
       { icon: "MapPin5Solid", title: "Routing & intent", body: "Callers reach the right place through intent handling, not phone trees." },
       { icon: "AgendaSolid", title: "Appointment handling", body: "Booking, rescheduling, and reminders straight into your calendar or CRM." },
       { icon: "Microphone1Solid", title: "Disclosed automation", body: "Agents identify themselves as automated in the first sentence — always." },
@@ -111,7 +111,7 @@ export const serviceExtras: Record<string, ServiceExtras> = {
     image: "headsetLaptop",
     features: [
       { icon: "ChatBubble2Solid", title: "Multichannel coverage", body: "Chat, email, phone, and social routed into one queue with clear ownership." },
-      { icon: "Gears3Solid", title: "AI first line", body: "Repetitive questions resolved instantly, sensitive ones routed to people." },
+      { icon: "Gears3Solid", title: "AI first line", body: "Repetitive questions answered without queueing, sensitive ones routed to people." },
       { icon: "Books2Solid", title: "Knowledge base", body: "Documentation structure and a maintenance process that keeps it honest." },
       { icon: "StarFatSolid", title: "Quality assurance", body: "Conversation sampling, a scoring rubric, and a coaching loop." },
       { icon: "ArrowUpwardSolid", title: "Escalation design", body: "Clear paths for urgent and sensitive issues — nothing disappears into a queue." },

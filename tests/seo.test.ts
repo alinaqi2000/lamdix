@@ -67,7 +67,7 @@ describe("sitemap", () => {
       expect(e.lastModified).toBeInstanceOf(Date);
     }
     // static pages emit no lastmod at all rather than a fake shared date
-    for (const path of ["/services", "/industries", "/process", "/about", "/contact", "/privacy"]) {
+    for (const path of ["/services", "/industries", "/process", "/pricing", "/about", "/contact", "/privacy", "/terms", "/refund-policy"]) {
       expect(byUrl.get(`${HOST}${path}`)?.lastModified).toBeUndefined();
     }
     expect(byUrl.get(HOST)?.lastModified).toBeUndefined();
@@ -77,9 +77,9 @@ describe("sitemap", () => {
       HOST,
       `${HOST}/services`, ...services.map((s) => `${HOST}/services/${s.slug}`),
       `${HOST}/industries`, ...industries.map((i) => `${HOST}/industries/${i.slug}`),
-      `${HOST}/process`, `${HOST}/about`, `${HOST}/contact`,
+      `${HOST}/process`, `${HOST}/pricing`, `${HOST}/about`, `${HOST}/contact`,
       `${HOST}/insights`, ...articles.map((a) => `${HOST}/insights/${a.slug}`),
-      `${HOST}/privacy`,
+      `${HOST}/privacy`, `${HOST}/terms`, `${HOST}/refund-policy`,
     ]);
     expect(new Set(entries.map((e) => e.url))).toEqual(expected);
   });
@@ -94,7 +94,7 @@ describe("sitemap", () => {
 
 describe("pageMetadata", () => {
   test("emits a self-referencing canonical per route", () => {
-    for (const path of ["/", "/services", "/process", "/privacy"]) {
+    for (const path of ["/", "/services", "/process", "/pricing", "/privacy", "/terms", "/refund-policy"]) {
       const m = pageMetadata("T", "D", path) as any;
       expect(m.alternates.canonical).toBe(path);
     }
@@ -192,6 +192,9 @@ describe("discovery feeds", () => {
     const body = await (await GET()).text();
     for (const a of articles) expect(body).toContain(a.title);
     for (const s of services) expect(body).toContain(s.title);
+    for (const path of ["/pricing", "/privacy", "/terms", "/refund-policy"]) {
+      expect(body).toContain(`${HOST}${path}`);
+    }
   });
   test("feed.xml has all articles and one channel", async () => {
     const { GET } = await import("../app/insights/feed.xml/route");

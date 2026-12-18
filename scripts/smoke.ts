@@ -32,6 +32,9 @@ const ROUTES = [
   "/insights/custom-software-vs-saas",
   "/insights/connecting-support-to-crm",
   "/privacy",
+  "/pricing",
+  "/terms",
+  "/refund-policy",
 ];
 
 await mkdir(OUT, { recursive: true });
@@ -100,7 +103,7 @@ for (const w of [320, 390, 768, 1440]) {
   const text = await page.evaluate(() => document.body.innerText);
   const urlsOk = ROUTES.every((r) =>
     text.includes(`https://lamdix.com${r === "/" ? "" : r}`));
-  ok("sitemap lists all 14 routes", urlsOk);
+  ok("sitemap lists all smoke routes", urlsOk);
   ok("sitemap dates 2026", text.includes("2026-"));
   await page.close();
 }

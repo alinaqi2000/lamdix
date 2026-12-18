@@ -45,6 +45,11 @@ export default function Contact() {
               </div>
             ))}
           </div>
+          <p style={{ color: "var(--paper-dim)", fontSize: 13.5, lineHeight: 1.7, marginTop: 28, maxWidth: 460 }}>
+            Customer support, billing, cancellation, and refund questions are handled at{" "}
+            <a href={`mailto:${site.email}`} style={{ textDecoration: "underline" }}>{site.email}</a>.
+            Include your receipt or order details when writing about an existing purchase.
+          </p>
         </div>
         <div className="contact-right p-card p-edge">
           <ContactForm />
