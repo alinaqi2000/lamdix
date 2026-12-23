@@ -10,7 +10,7 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = pageMetadata(
   "Industries",
-  "How Lamdix approaches software, AI, and customer operations across ecommerce, healthcare, fintech, logistics, real estate, and SaaS.",
+  "How Lamdix Chatbot fits ecommerce, healthcare, fintech, logistics, real estate, and SaaS websites.",
   "/industries"
 );
 
@@ -20,7 +20,7 @@ export default function IndustriesIndex() {
       <PageHero
         crumbs={[{ label: "Lamdix", href: "/" }, { label: "Industries" }]}
         title={<>Built for <em className="serif-em">your world.</em></>}
-        lede="Every sector has its own constraints — data rules, call volumes, legacy systems. Here is how we would approach yours."
+        lede="Every sector asks different questions. Here is how the chat widget and prompt controls fit common website scenarios."
         image="cityNight"
       />
       <section className="wrap" style={{ paddingBottom: 140 }}>

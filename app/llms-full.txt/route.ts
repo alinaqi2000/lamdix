@@ -45,29 +45,29 @@ export function GET() {
   out.push("### Process FAQ", ...processFaq.map((f) => `Q: ${f.q}\nA: ${f.a}`), "");
   out.push("## Pricing", `Canonical: ${site.url}/pricing`, "");
   out.push(
-    "Lamdix sells small fixed-price digital service packages. The exact product and price are displayed before payment; monthly plans can be cancelled anytime. Custom work beyond the packages is scoped and quoted in writing first.",
+    "Lamdix Chatbot is a monthly SaaS subscription. The exact product and price are displayed before payment; plans can be cancelled anytime by email.",
     "",
-    "Packages:",
+    "Plans:",
     ...products.map((p) => `- ${p.name} — ${p.price} ${p.unit}: ${p.tagline}`),
     "",
-    "Payment is processed by CREEM as merchant of record. Lamdix does not store card numbers on the website.",
+    "Payment is processed by Polar as merchant of record. Lamdix does not store card numbers on the website.",
     ""
   );
   out.push("## Privacy Policy", `Canonical: ${site.url}/privacy`, "");
   out.push(
-    "Lamdix uses inquiry, customer, order, support, and technical information to respond, deliver services, process cancellations and refunds, secure the site, and meet legal obligations. Personal information is not sold or shared with advertisers.",
+    "Lamdix uses inquiry, subscriber, order, support, and technical information to respond, provide the product, process cancellations and refunds, secure the site, and meet legal obligations. Personal information is not sold or shared with advertisers.",
     `Privacy contact: ${site.email}`,
     ""
   );
   out.push("## Terms of Service", `Canonical: ${site.url}/terms`, "");
   out.push(
-    "Terms cover written quotes and payment, no guaranteed business outcomes, customer responsibilities, acceptable use, AI-generated output and automation, cancellation and refunds, intellectual property, privacy, and support contact.",
+    "Terms cover subscription plans and payment, no guaranteed business outcomes, customer responsibilities, acceptable use, AI-generated output and automation, cancellation and refunds, intellectual property, privacy, and support contact.",
     "Acceptable use prohibits NSFW, unlawful or deceptive activity, deepfakes or undisclosed human impersonation, infringement, spam or non-consensual outreach, and evasion of safety or moderation controls.",
     ""
   );
   out.push("## Refund Policy", `Canonical: ${site.url}/refund-policy`, "");
   out.push(
-    "Unstarted fixed-scope work may be cancelled for a refund of amounts paid for unstarted work. Work already performed, delivered milestones, incurred third-party costs, and completed deliverables are not refundable. Ongoing services can be cancelled to stop future renewals. Approved refunds return to the original payment method where possible.",
+    "Monthly plans can be cancelled anytime; access continues through the end of the current paid month. First-time payments may be refunded within 14 days if the subscription has not been used beyond normal setup. Duplicate or incorrect payments are refunded to the original payment method.",
     `Refund and cancellation contact: ${site.email}`,
     ""
   );

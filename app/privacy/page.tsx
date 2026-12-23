@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "Privacy Policy",
-  "How Lamdix collects, uses, shares, retains, and protects personal information across inquiries, services, and checkout.",
+  "How Lamdix collects, uses, shares, retains, and protects personal information across inquiries, subscriptions, and the chatbot portal.",
   "/privacy"
 );
 
@@ -19,29 +19,30 @@ export default function Privacy() {
       <div className="wrap prose" style={{ paddingBottom: 140 }}>
         <p>
           This policy explains how Lamdix handles personal information submitted
-          through this website, received during a service engagement, or connected
-          with an online checkout purchase. Last reviewed: December 2026.
+          through this website, received when you subscribe to Lamdix Chatbot, or
+          processed inside the chatbot portal. Last reviewed: December 2026.
         </p>
 
         <h2>Information we collect</h2>
         <p>
           When you use the contact form or email us, we collect the information you
-          provide: your name, email address, company, selected service, optional
-          budget range, project details, and any files or information you choose to
-          send later. If you become a customer, we also process operational,
-          billing, project, and support information needed to deliver the service.
+          provide: your name, email address, company, selected product area, plan
+          interest, website details, and any files or information you choose to
+          send later. If you subscribe, we also process account, billing,
+          subscription, portal-configuration, and support information needed to
+          operate Lamdix Chatbot.
         </p>
         <p>
-          If you purchase through an online checkout that uses CREEM, CREEM acts as
-          merchant of record and processes the payment, tax, order, and receipt information.
-          Lamdix receives the order and fulfillment information needed to deliver
-          the service; we do not receive or store full card numbers.
+          If you purchase through online checkout, Polar acts as merchant of
+          record and processes the payment, tax, order, and receipt information.
+          Lamdix receives the order and fulfillment information needed to provide
+          portal access; we do not receive or store full card numbers.
         </p>
 
         <h2>How we use information</h2>
         <ul className="checklist">
-          <li>responding to inquiries and operating the working relationship that follows;</li>
-          <li>scoping, delivering, supporting, and documenting digital services;</li>
+          <li>responding to inquiries and operating the subscription relationship;</li>
+          <li>providing, supporting, and documenting the Lamdix Chatbot product;</li>
           <li>processing cancellations, refunds, receipts, and customer-support requests;</li>
           <li>protecting the website, email systems, accounts, and services from misuse;</li>
           <li>meeting legal, tax, accounting, and payment-compliance obligations.</li>
@@ -66,8 +67,8 @@ export default function Privacy() {
           Personal information is shared only with providers that help us operate:
           hosting, email delivery, spam protection, payment processing, tax and
           receipt generation, project delivery, and customer support. Depending on
-          the service path, these providers may include Vercel, Spacemail,
-          Cloudflare, and CREEM. Providers are expected to use the information only
+          the service path, these providers may include Vercel, Supabase, Spacemail,
+          Cloudflare, and Polar. Providers are expected to use the information only
           for the service they provide and under confidentiality or contractual
           data-protection obligations.
         </p>

@@ -40,7 +40,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Lamdix — Software & AI Agency",
+    default: "Lamdix Chatbot — AI chat widget for your website",
     template: "%s — Lamdix",
   },
   description: site.description,
@@ -49,13 +49,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: "Lamdix — Software & AI Agency",
+    title: "Lamdix Chatbot — AI chat widget for your website",
     description: site.description,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Lamdix" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lamdix — Software & AI Agency",
+    title: "Lamdix Chatbot — AI chat widget for your website",
     description: site.description,
     images: ["/og.png"],
   },

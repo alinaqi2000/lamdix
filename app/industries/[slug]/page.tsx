@@ -53,7 +53,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       </div>
       <section className="wrap" style={{ paddingBottom: 80 }}>
         <div className="section-head" style={{ marginBottom: 30 }}>
-          <p className="eyebrow">What we would build here</p>
+          <p className="eyebrow">Where it fits</p>
         </div>
         <div className="prin-grid">
           {ind.build.map((b) => (

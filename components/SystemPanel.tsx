@@ -7,35 +7,35 @@ const TABS = [
   {
     id: "software",
     num: "01",
-    label: "Software",
-    heading: "The product layer",
+    label: "Widget",
+    heading: "The embed layer",
     body: [
-      "Custom applications, portals, and APIs form the operational core — where data is created, work is done, and customers interact. This layer owns the system's source of truth.",
-      "Everything above it — intelligence, operations — reads from and writes back to this foundation, which is why we design it first.",
+      "One script tag puts a bottom-right chat bubble on your site. The widget carries your token, respects your allowed origins, and can be paused from the portal at any time.",
+      "It is deliberately small: no framework changes, no build step, and no access to your backend or customer accounts.",
     ],
-    chips: ["apps", "apis", "data"],
+    chips: ["embed", "token", "origins"],
   },
   {
     id: "intelligence",
     num: "02",
-    label: "Intelligence",
-    heading: "The applied AI layer",
+    label: "Assistant",
+    heading: "The prompt layer",
     body: [
-      "Agents and retrieval systems sit on top of the product layer: they answer from your knowledge, classify and route work, and act through narrowly scoped tools.",
-      "Nothing here is free-floating. Every agent's access is defined, evaluated, and monitored against the same systems your team uses.",
+      "The assistant answers from the system prompt and user prompt template you write in the portal. You control the tone, facts, boundaries, model, and temperature.",
+      "It is prompt-driven, not autonomous: it does not scrape your site, touch your accounts, or take actions on your behalf.",
     ],
-    chips: ["agents", "retrieval", "tools"],
+    chips: ["prompts", "model", "guardrails"],
   },
   {
     id: "operations",
     num: "03",
-    label: "Operations",
-    heading: "The customer operations layer",
+    label: "Inbox",
+    heading: "The review layer",
     body: [
-      "Customer support is where the system meets people. Conversations flow in from every channel, get handled by the right mix of AI and humans, and write their outcomes back to the record.",
-      "The loop is what matters: operations continuously feeds the intelligence layer better data and the product layer better information about what to fix.",
+      "Every conversation is stored with the visitor message, assistant reply, page URL, and timestamp. The inbox lets you read transcripts and spot where answers helped or missed.",
+      "That review loop is how you improve prompts and site content without exporting data or wiring up a helpdesk.",
     ],
-    chips: ["support", "messaging", "quality"],
+    chips: ["transcripts", "review", "privacy"],
   },
 ] as const;
 
@@ -46,9 +46,9 @@ const PLATES = [
   { id: "software", cy: 304 },
 ];
 const LABELS = [
-  { id: "operations", code: "L03", name: "OPERATIONS", sub: "support · messaging · quality" },
-  { id: "intelligence", code: "L02", name: "INTELLIGENCE", sub: "agents · retrieval · tools" },
-  { id: "software", code: "L01", name: "SOFTWARE", sub: "apps · apis · data" },
+  { id: "operations", code: "L03", name: "INBOX", sub: "conversations · review · privacy" },
+  { id: "intelligence", code: "L02", name: "ASSISTANT", sub: "prompts · model · guardrails" },
+  { id: "software", code: "L01", name: "WIDGET", sub: "embed · token · origins" },
 ];
 const BEAMS = [CX - 42, CX, CX + 42];
 
@@ -364,7 +364,7 @@ export function SystemPanel() {
       </motion.div>
       <div className="system-note">
         <span className="sys-note-dot" aria-hidden="true" />
-        Illustrative architecture — a conceptual model of how we structure engagements, not a client project or live dashboard.
+        Illustrative product model — how the widget, assistant, and inbox fit together, not a live dashboard.
       </div>
     </div>
   );

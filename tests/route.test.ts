@@ -13,7 +13,7 @@ const valid = {
   name: "Ada Lovelace",
   email: "ada@example.com",
   company: "",
-  service: "ai-agents-and-chatbots",
+  service: "chat-widget",
   budget: "",
   message: "We want a support chatbot grounded in our docs.",
   consent: "yes",

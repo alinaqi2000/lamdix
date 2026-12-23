@@ -209,7 +209,7 @@ export function ContactForm() {
             {err("company")}
           </div>
           <div className="field half">
-            <label htmlFor="f-budget">Budget</label>
+            <label htmlFor="f-budget">Plan interest</label>
             <select id="f-budget" name="budget" aria-invalid={!!errors.budget} aria-describedby={describedBy("budget")}>
               {budgetOptions.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
             </select>
@@ -228,10 +228,10 @@ export function ContactForm() {
             {err("service")}
           </div>
           <div className="field">
-            <label htmlFor="f-message">Project details <span className="req" aria-hidden="true">*</span></label>
+            <label htmlFor="f-message">Your website &amp; goals <span className="req" aria-hidden="true">*</span></label>
             <textarea id="f-message" name="message" required minLength={30} maxLength={5000}
               aria-invalid={!!errors.message} aria-describedby={describedBy("message")}
-              placeholder="What are you building, what problem does it solve, and what does success look like?" />
+              placeholder="Tell us about your website, the questions visitors ask, and what you want the chatbot to handle." />
             {err("message")}
           </div>
           <div className="hp-field" aria-hidden="true">

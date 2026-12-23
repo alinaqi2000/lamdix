@@ -6,15 +6,15 @@ import { ContactForm } from "@/components/ContactForm";
 import { IconBox } from "@/components/Icon";
 
 export const metadata: Metadata = pageMetadata(
-  "Contact — Start a project",
-  "Start a project with Lamdix. Tell us what you're building or fixing — we read every inquiry and reply from contact@lamdix.com.",
+  "Contact — Get started",
+  "Get in touch with Lamdix. Tell us about your website and the questions visitors ask — we reply from contact@lamdix.com.",
   "/contact"
 );
 
 const steps = [
-  { icon: "FileMultipleSolid", t: "You write", p: "Describe what you're building or fixing — a few honest sentences beat a polished pitch." },
-  { icon: "Books2Solid", t: "We read", p: "Every inquiry is read by the people who would do the work — not screened by a form handler." },
-  { icon: "ChatBubble2Solid", t: "We reply", p: "We respond from contact@lamdix.com — usually with questions before answers, and honestly when we're not the right fit." },
+  { icon: "FileMultipleSolid", t: "You write", p: "Tell us about your website, the questions visitors ask, and the plan you are considering." },
+  { icon: "Books2Solid", t: "We read", p: "Every inquiry is read by the people who run the product — not screened by a form handler." },
+  { icon: "ChatBubble2Solid", t: "We reply", p: "We respond from contact@lamdix.com — usually with questions before answers, and honestly when the product is not the right fit." },
 ];
 
 export default function Contact() {
@@ -27,8 +27,8 @@ export default function Contact() {
       <div className="wrap contact-grid" style={{ paddingBottom: 140 }}>
         <div className="contact-left">
           <p className="lede">
-            Tell us what you&apos;re building or fixing. We read every inquiry
-            ourselves and reply from a real inbox.
+            Tell us about your website and the questions visitors ask. We read every
+            inquiry ourselves and reply from a real inbox.
           </p>
           <a className="contact-mail" href={`mailto:${site.email}`}>{site.email}</a>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, marginTop: 20 }}>

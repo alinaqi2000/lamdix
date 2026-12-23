@@ -10,7 +10,7 @@ import { phases, together, quality, processFaq } from "@/lib/process";
 
 export const metadata: Metadata = pageMetadata(
   "Process",
-  "Discover, Design, Engineer, Evolve — how a Lamdix engagement runs, phase by phase, with honest deliverables.",
+  "Subscribe, Configure, Embed, Monitor — how Lamdix Chatbot setup runs, phase by phase.",
   "/process"
 );
 
@@ -27,7 +27,7 @@ export default function Process() {
       <PageHero
         crumbs={[{ label: "Lamdix", href: "/" }, { label: "Process" }]}
         title={<>Four phases, <em className="serif-em">no mystery.</em></>}
-        lede="Every engagement runs the same disciplined arc — scaled to the problem, never padded for the invoice."
+        lede="Every setup runs the same four phases — subscribe, configure, embed, monitor — with clear gates and no mystery."
         image="dataCenter"
       />
       <div className="wrap" style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: 48, paddingBottom: 80 }}>
@@ -76,12 +76,12 @@ export default function Process() {
           ))}
         </div>
       </div>
-      <style>{`@media(max-width:900px){.wrap>div[style*="200px"]{grid-template-columns:1fr !important}.phase-cols{grid-template-columns:1fr !important}}`}</style>
+      <style>{`@media(max-width:900px){.wrap[style*="200px"]{grid-template-columns:1fr !important}.phase-cols{grid-template-columns:1fr !important}}`}</style>
 
       <section className="wrap" style={{ paddingBottom: 80 }}>
         <div className="section-head" style={{ marginBottom: 34 }}>
-          <p className="eyebrow">Working with you</p>
-          <h2 className="h2">How we <em className="serif-em">collaborate.</em></h2>
+          <p className="eyebrow">What&apos;s included</p>
+          <h2 className="h2">How the <em className="serif-em">product works.</em></h2>
         </div>
         <div className="prin-grid">
           {together.map((h) => (
@@ -105,19 +105,19 @@ export default function Process() {
 
       <section className="wrap" style={{ paddingBottom: 80 }}>
         <div className="section-head" style={{ marginBottom: 34 }}>
-          <p className="eyebrow">After launch</p>
-          <h2 className="h2">Handover &amp; <em className="serif-em">beyond.</em></h2>
+          <p className="eyebrow">Support &amp; iteration</p>
+          <h2 className="h2">Support &amp; <em className="serif-em">iteration.</em></h2>
         </div>
         <div className="prin-grid">
           <div className="prin p-card p-edge" style={{ gridColumn: "span 6" }}>
             <IconBox icon="Books2Solid" />
-            <h3 className="h3">Handover package</h3>
-            <p>Runbooks, architecture docs, decision records, and a walkthrough — your team operates the system without us.</p>
+            <h3 className="h3">Documentation</h3>
+            <p>Integration steps, prompt variables, and policy pages are written in plain language so you can run the widget without engineering help.</p>
           </div>
           <div className="prin p-card p-edge" style={{ gridColumn: "span 6" }}>
             <IconBox icon="RefreshCircle1ClockwiseSolid" />
-            <h3 className="h3">Ongoing partnership</h3>
-            <p>A steady engineering rhythm — maintenance, iteration, and response expectations defined in writing.</p>
+            <h3 className="h3">Email support</h3>
+            <p>Setup, billing, and product questions are handled by email. Higher plans include priority support and setup review.</p>
           </div>
         </div>
       </section>

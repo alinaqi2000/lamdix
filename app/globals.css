@@ -2592,6 +2592,7 @@ body.menu-open {
   }
   .pnav-rail {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
     padding-left: 0;
   }

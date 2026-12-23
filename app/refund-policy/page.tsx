@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "Refund Policy",
-  "How cancellations, refunds, subscription endings, duplicate payments, and refund requests work for Lamdix digital services.",
+  "How cancellations, refunds, subscription endings, duplicate payments, and refund requests work for Lamdix Chatbot.",
   "/refund-policy"
 );
 
@@ -18,36 +18,26 @@ export default function RefundPolicy() {
       </header>
       <div className="wrap prose" style={{ paddingBottom: 140 }}>
         <p>
-          This policy explains cancellation and refund handling for digital services
-          purchased from Lamdix. A written proposal, statement of work, or checkout
-          listing can provide more specific terms; those terms control for that
-          purchase. Last reviewed: December 2026.
+          This policy explains cancellation and refund handling for Lamdix Chatbot,
+          a monthly software subscription. Polar acts as merchant of record for
+          checkout, taxes, and receipts. Last reviewed: December 2026.
         </p>
 
-        <h2>Before work begins</h2>
+        <h2>Subscriptions</h2>
         <p>
-          You may cancel a fixed-scope purchase before work begins for a refund of
-          the amount paid for the unstarted work. Work begins when discovery,
-          planning, development, configuration, or another agreed service activity
-          has started — not merely when a proposal is discussed.
+          Lamdix Chatbot plans are billed monthly. You can cancel anytime by email.
+          Cancellation stops future renewals, and access continues through the end
+          of the current paid month. Partial-period refunds are not automatic unless
+          required by law or confirmed by Lamdix in writing.
         </p>
 
-        <h2>After work begins</h2>
+        <h2>First-time refunds</h2>
         <p>
-          Custom digital services are performed progressively. Amounts for work
-          already performed, delivered milestones, incurred third-party costs, and
-          completed deliverables are not refundable. Any unused prepaid amount for
-          work not yet performed may be refunded after cancellation, less amounts
-          properly due under the written scope.
-        </p>
-
-        <h2>Subscriptions &amp; retainers</h2>
-        <p>
-          Ongoing services may be cancelled at any time. Unless a written agreement
-          says otherwise, cancellation stops future renewals and service continues
-          through the end of the current paid period. Partial-period refunds are
-          not automatic, except where required by law or stated in the written
-          agreement.
+          If you are not satisfied with Lamdix Chatbot, email us within 14 days of
+          the first payment and we will refund that first payment in full, provided
+          the subscription has not been used for a paid service beyond normal setup.
+          After the first payment, renewals are non-refundable except where required
+          by law.
         </p>
 
         <h2>Duplicate or incorrect payments</h2>
@@ -63,7 +53,7 @@ export default function RefundPolicy() {
           with the subject &quot;Refund request&quot; or &quot;Cancellation request&quot;.
           Include the purchaser&apos;s name, email address, order or invoice number,
           purchase date, amount, and the reason for the request. Customers who
-          purchased through CREEM can also use the order link in their CREEM
+          purchased through Polar can also use the order link in their Polar
           receipt or customer portal to review subscription status.
         </p>
 
@@ -72,8 +62,8 @@ export default function RefundPolicy() {
           Approved refunds are returned through the original payment method where
           technically possible. After a refund is processed, payment providers
           typically take 5–10 business days to show the credit, though timing varies
-          by method and region. If a purchase was made through CREEM and a merchant
-          response remains unresolved for more than 7 days, CREEM support can also
+          by method and region. If a purchase was made through Polar and a merchant
+          response remains unresolved for more than 7 days, Polar support can also
           be contacted through the receipt or order portal.
         </p>
 

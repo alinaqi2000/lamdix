@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Lamdix",
     short_name: "Lamdix",
-    description: "Independent software & AI agency.",
+    description: "AI chat widget for your website — Lamdix Chatbot.",
     id: "/",
     scope: "/",
     start_url: "/",

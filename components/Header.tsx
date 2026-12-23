@@ -13,10 +13,10 @@ import { serviceExtras } from "@/lib/serviceExtras";
 import { images } from "@/lib/images";
 
 const MEGA_DESC: Record<string, string> = {
-  "custom-software-development": "Web, mobile & enterprise platforms",
-  "ai-agents-and-chatbots": "Grounded assistants & tool agents",
-  "customer-support": "Support ops — humans plus AI",
-  "cloud-and-product-engineering": "Cloud, DevOps & product engineering",
+  "chat-widget": "Embeddable bottom-right assistant",
+  "prompt-studio": "System & user prompt controls",
+  "conversation-inbox": "Transcripts & page context",
+  "origin-security": "Tokens, origins & rate limits",
 };
 
 export function Header() {
@@ -175,9 +175,9 @@ export function Header() {
                             <div className="mega-card">
                               <div className="mega-main">
                                 <div className="mega-head">
-                                  <span className="mega-eyebrow">Services</span>
+                                  <span className="mega-eyebrow">Product</span>
                                   <Link href="/services" className="mega-all" onClick={() => setMega(false)}>
-                                    All services <Icon icon="ArrowRightSolid" size={12} />
+                                    All product areas <Icon icon="ArrowRightSolid" size={12} />
                                   </Link>
                                 </div>
                                 <div className="mega-grid">
@@ -211,7 +211,7 @@ export function Header() {
                 </li>
               ))}
               <li>
-                <Link href="/contact" className="nav-cta">Start a project</Link>
+                <Link href="/contact" className="nav-cta">Get started</Link>
               </li>
             </ul>
           </nav>
@@ -231,7 +231,7 @@ export function Header() {
         <div className="mobile-overlay" id="mobile-overlay" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Menu"><div className="aurora" aria-hidden="true" />
           <nav aria-label="Mobile">
             <button className="mo-acc-btn" aria-expanded={svcOpen} onClick={() => setSvcOpen((v) => !v)}>
-              <span style={{ display: "flex", gap: 18, alignItems: "center" }}><span className="n">01</span>Services</span>
+              <span style={{ display: "flex", gap: 18, alignItems: "center" }}><span className="n">01</span>Product</span>
               <Icon icon="ArrowRightSolid" size={20} className={svcOpen ? "mo-chev open" : "mo-chev"} />
             </button>
             {svcOpen && (
@@ -252,7 +252,7 @@ export function Header() {
             ))}
           </nav>
           <div className="mo-foot">
-            <Link href="/contact" className="btn btn-teal" onClick={() => setOpen(false)}>Start a project</Link>
+            <Link href="/contact" className="btn btn-teal" onClick={() => setOpen(false)}>Get started</Link>
             <a className="contact-mail" href={`mailto:${site.email}`}>{site.email}</a>
             <div className="mo-legal">
               <Link href="/privacy" onClick={() => setOpen(false)}>Privacy</Link>

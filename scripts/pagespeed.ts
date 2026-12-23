@@ -12,7 +12,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const BASE = process.env.TEST_BASE_URL ?? "https://lamdix.com";
-const PAGES = ["/", "/services/ai-agents-and-chatbots", "/industries/ecommerce-retail", "/insights/production-ai-agents-checklist", "/contact"];
+const PAGES = ["/", "/services/chat-widget", "/industries/ecommerce-retail", "/insights/production-ai-agents-checklist", "/contact"];
 const MOBILE_ONLY = process.argv.includes("--mobile-only");
 
 // Thresholds: mobile is the standard Google indexes/ranks on — ≥80 is solidly

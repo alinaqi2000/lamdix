@@ -1,6 +1,6 @@
 # Lamdix website
 
-Marketing site for Lamdix — independent software & AI agency.
+Marketing site for Lamdix Chatbot — a monthly SaaS subscription (embeddable AI chat widget, prompt controls, conversation inbox).
 Next.js (App Router, TypeScript) + CSS design tokens + framer-motion islands.
 **Bun only** — no npm/npx/node.
 
@@ -55,7 +55,7 @@ fallback — it never fakes success.
 
 ## Structure
 
-- `app/` — routes: `/`, `/services`, `/services/[slug]`, `/insights`, `/insights/[slug]`, `/privacy`, `/api/contact`, sitemap/robots/manifest, 404
+- `app/` — routes: `/`, `/services`, `/services/[slug]`, `/industries`, `/industries/[slug]`, `/process`, `/pricing`, `/about`, `/contact`, `/insights`, `/insights/[slug]`, `/privacy`, `/terms`, `/refund-policy`, sitemap/robots/manifest/llms, 404
 - `components/` — header/footer, lambda sculpture, system tabs, contact form
 - `lib/` — site config, service & article content, contact validation/security
 - `public/` — favicons, manifest icons, `og.png`, `llms.txt`

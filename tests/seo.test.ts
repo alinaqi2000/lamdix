@@ -163,7 +163,7 @@ describe("related articles", () => {
     const crm = getArticle("connecting-support-to-crm")!;
     const related = relatedArticles(crm);
     expect(related).toHaveLength(2);
-    expect(related[0].slug).toBe("custom-software-vs-saas"); // shares custom-software-development
+    expect(related[0].slug).toBe("production-ai-agents-checklist"); // shares prompt-studio
     expect(related.every((r) => r.slug !== crm.slug)).toBe(true);
   });
   test("falls back to most recent when nothing shares a service", () => {

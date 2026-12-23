@@ -17,7 +17,7 @@ export function Footer() {
             <a className="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
           <div className="footer-col footer-svc">
-            <h4>Services</h4>
+            <h4>Product</h4>
             <ul>
               {services.map((s) => (
                 <li key={s.slug}>
@@ -53,7 +53,7 @@ export function Footer() {
         </div>
         <div className="footer-base">
           <span>© {new Date().getFullYear()} Lamdix — {site.url.replace("https://", "")}</span>
-          <span>Independent software &amp; AI agency</span>
+          <span>{site.tagline}</span>
         </div>
         <div className="footer-word-wrap" aria-hidden="true">
           <div className="footer-word">

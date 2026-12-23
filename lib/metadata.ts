@@ -26,7 +26,7 @@ export function pageMetadata(
       url: "/og.png",
       width: 1200,
       height: 630,
-      alt: "Lamdix — Software & AI Agency",
+      alt: "Lamdix Chatbot — AI chat widget for your website",
     },
   ];
   return {

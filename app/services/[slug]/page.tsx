@@ -35,17 +35,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
-        crumbs={[{ label: "Lamdix", href: "/" }, { label: "Services", href: "/services" }, { label: s.title }]}
+        crumbs={[{ label: "Lamdix", href: "/" }, { label: "Product", href: "/services" }, { label: s.title }]}
         title={s.title}
         lede={s.short}
         image={ex.image}
         icon={ex.icon}
-        cta={{ label: "Start a project", href: "/contact" }}
+        cta={{ label: "Get started", href: "/pricing" }}
       />
 
       <section className="wrap" style={{ paddingBottom: 80 }}>
         <div className="section-head" style={{ marginBottom: 40 }}>
-          <p className="eyebrow">What we build</p>
+          <p className="eyebrow">What&apos;s included</p>
         </div>
         <div className="feat-grid">
           {ex.features.map((f) => (
@@ -64,7 +64,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ul className="checklist">
             {s.deliverables.map((d) => <li key={d}><Icon icon="CheckCircle1Solid" size={15} /> {d}</li>)}
           </ul>
-          <h2>How it runs</h2>
+          <h2>How it works</h2>
           <div className="step-grid" style={{ gridTemplateColumns: "1fr 1fr", display: "grid", gap: 18 }}>
             {ex.process.map((p, i) => (
               <div key={p.title} className="step p-card" style={{ padding: 20 }}>
@@ -106,7 +106,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="wrap" style={{ paddingBottom: 60 }}>
         <div className="section-head" style={{ marginBottom: 30 }}>
-          <p className="eyebrow">Related services</p>
+          <p className="eyebrow">Related product areas</p>
         </div>
         <div className="prin-grid">
           {related.map((r) => (

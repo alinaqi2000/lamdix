@@ -11,24 +11,24 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMetadata(
-  "Services",
-  "Custom software, AI agents & chatbots, customer support, and cloud & product engineering — delivered as one connected system.",
+  "Product",
+  "Lamdix Chatbot product areas — embeddable chat widget, prompt studio, conversation inbox, and origin security.",
   "/services"
 );
 
-const models = [
-  { icon: "Code1Solid", t: "Project build", p: "A defined scope, delivered in visible increments with written deliverables and a clean handover." },
-  { icon: "UserMultiple4Solid", t: "Dedicated squad", p: "A focused engineering unit embedded with your team for a defined period — same standards, your priorities." },
-  { icon: "RefreshCircle1ClockwiseSolid", t: "Ongoing partnership", p: "Continuous product engineering and operations with a steady rhythm and explicit response expectations." },
+const plans = [
+  { icon: "ChatBubble2Solid", t: "Starter", p: "One chatbot workspace for a single website — prompts, widget, and inbox included." },
+  { icon: "UserMultiple4Solid", t: "Growth", p: "Multi-site installation and priority support for teams running the widget in more places." },
+  { icon: "Shield2CheckSolid", t: "Scale", p: "Higher-traffic setups with model controls, token rotation, and setup review." },
 ];
 
 export default function ServicesIndex() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Lamdix", href: "/" }, { label: "Services" }]}
-        title={<>What we <em className="serif-em">do.</em></>}
-        lede="Six disciplines, designed to work as one system — or engaged one at a time where that's what the problem needs."
+        crumbs={[{ label: "Lamdix", href: "/" }, { label: "Product" }]}
+        title={<>What&apos;s in the <em className="serif-em">box.</em></>}
+        lede="Four product areas that make up Lamdix Chatbot — the widget, the prompts, the inbox, and the guardrails."
         image="cityNight"
       />
       <section className="wrap" style={{ paddingBottom: 60 }}>
@@ -61,11 +61,11 @@ export default function ServicesIndex() {
       </section>
       <section className="wrap" style={{ paddingBottom: 120 }}>
         <div className="section-head" style={{ marginBottom: 40 }}>
-          <p className="eyebrow">Engagement models</p>
-          <h2 className="h2">Ways to <em className="serif-em">work together.</em></h2>
+          <p className="eyebrow">Plans</p>
+          <h2 className="h2">Pick the <em className="serif-em">right size.</em></h2>
         </div>
         <div className="prin-grid">
-          {models.map((m) => (
+          {plans.map((m) => (
             <div key={m.t} className="prin p-card p-edge">
               <IconBox icon={m.icon} />
               <h3 className="h3">{m.t}</h3>
@@ -74,9 +74,11 @@ export default function ServicesIndex() {
           ))}
         </div>
         <p style={{ color: "var(--paper-dim)", fontSize: 14, marginTop: 30, maxWidth: 680 }}>
-          Every engagement is scoped and priced in writing before work begins. See the{" "}
-          <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing page</Link> for fixed-price packages,
-          payment handling, and cancellation information.
+          Every plan includes the same core product — widget, prompts, inbox, and
+          origin controls. Higher plans add multi-site setup, priority support, and
+          setup review. See the{" "}
+          <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing page</Link> for
+          exact prices, payment handling, and cancellation information.
         </p>
         <div style={{ marginTop: 64 }}><CtaBand /></div>
       </section>

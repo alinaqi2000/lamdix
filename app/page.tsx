@@ -10,37 +10,36 @@ import { CtaBand } from "@/components/CtaBand";
 import { Icon, IconBox } from "@/components/Icon";
 import { services } from "@/lib/services";
 import { serviceExtras } from "@/lib/serviceExtras";
-import { industries } from "@/lib/industries";
 import { articles } from "@/lib/articles";
 import { images } from "@/lib/images";
 import { homeJsonLd } from "@/lib/schema";
 import { fmtDate } from "@/lib/format";
 
 export const metadata: Metadata = pageMetadata(
-  "Lamdix — Independent Software & AI Agency",
-  "Lamdix designs and engineers custom software, applied AI, and the customer operations that connect them — one connected system.",
+  "Lamdix Chatbot — AI chat widget for your website",
+  "Lamdix Chatbot is a monthly SaaS subscription: an embeddable AI chat widget, prompt controls, and a conversation inbox — powered by Supabase.",
   "/"
 );
 
 const faqs = [
-  { q: "What does an engagement with Lamdix look like?", a: "Most engagements start with a scoped discovery: we map the problem, the systems involved, and the risks before writing a line of code. From there we work in visible increments — you review real builds, not status reports." },
-  { q: "Do you only build new things, or work with what we have?", a: "Both. We build new products and we take on existing systems — modernization, integrations, and maintenance included. We're candid when an existing tool or a simpler approach beats custom work." },
-  { q: "How do you handle AI responsibly — data, accuracy, handoff?", a: "Narrowly scoped tool access, retrieval grounded in your content, evaluation sets built from real inputs, and designed human handoff paths. We don't promise accuracy numbers before evaluating on your data." },
-  { q: "What does it cost and how do we start?", a: <>Standard AI service packages have fixed prices on the <Link href="/pricing" style={{ textDecoration: "underline" }}>pricing page</Link>; custom work is scoped and quoted in writing before payment. Start with a message through the contact page or an email to contact@lamdix.com, and we&apos;ll respond with honest next steps.</> },
+  { q: "What is Lamdix Chatbot?", a: "A monthly software subscription that gives you an embeddable AI chat widget for your website, a portal to configure it, and an inbox to review visitor conversations." },
+  { q: "Do I need to change my codebase?", a: "No. You paste one script tag before the closing body tag. The widget loads from our CDN-style script and talks to the Lamdix backend with your token." },
+  { q: "How does the assistant know what to say?", a: "You write the system prompt and user prompt template in the portal. The assistant answers from those instructions — it does not scrape your site or train on your content automatically." },
+  { q: "Can I cancel anytime?", a: "Yes. Plans are monthly and cancel by email. Access continues through the end of the current paid month. See the refund policy for details." },
 ];
 
 const principles = [
-  { icon: "Code1Solid", t: "You own the code", p: "Repositories, infrastructure, and documentation are yours from day one. No lock-in by design." },
-  { icon: "Shield2CheckSolid", t: "Evaluated before launch", p: "AI features ship only after they are measured on your real data — not on a demo's promise." },
-  { icon: "User4Solid", t: "Human handoff by design", p: "Automation knows its limits. Every agent and workflow has a designed path to a person." },
-  { icon: "Locked1Solid", t: "Security by default", p: "Least-privilege access, scoped tools, and honest constraints — stated in writing, not implied." },
+  { icon: "Code1Solid", t: "You control the prompts", p: "The assistant sounds like your brand because you write the instructions — not because a model guessed them." },
+  { icon: "Shield2CheckSolid", t: "Scoped by design", p: "Token auth, allowed origins, pause controls, and rate limits keep the widget limited to the sites you approve." },
+  { icon: "User4Solid", t: "Human review built in", p: "Every conversation is stored so you can read transcripts, spot gaps, and keep a path to a human." },
+  { icon: "Locked1Solid", t: "No lock-in", p: "Remove the script tag and the widget is gone. Your prompts and conversation data stay exportable through the portal." },
 ];
 
-const marquee = ["Custom Software", "AI Agents", "Chatbots", "Customer Support", "Cloud Engineering", "APIs & Integrations", "Product Design"];
+const marquee = ["Chat Widget", "Prompt Studio", "Conversation Inbox", "Origin Security", "Embeddable Script", "Allowed Origins", "Monthly Plans"];
 
 const jsonLd = homeJsonLd();
 
-const bentoImgs = ["coderDesk", "circuitMacro", "headsetDim", "cableNetwork", "headsetLaptop", "dataCenter"] as const;
+const bentoImgs = ["coderDesk", "circuitMacro", "headsetDim", "cableNetwork"] as const;
 
 export default function Home() {
   const featured = articles.slice(0, 3);
@@ -59,28 +58,28 @@ export default function Home() {
                 <path d="M165 114L211 234C222 259 245 240 242 223C240 211 234 204 224 202C256 195 282 223 277 249C273 278 238 289 210 278C190 273 181 256 175 240L139 167Z" fill="#26c9bb" />
               </svg>
             </div>
-            <p className="eyebrow">Independent software &amp; AI agency</p>
+            <p className="eyebrow">Lamdix Chatbot — monthly SaaS</p>
             <h1 className="display">
-              <span className="hero-line">Build beyond</span>{" "}
-              <span className="hero-line">the <em className="serif-em">expected.</em></span>
+              <span className="hero-line">Your website,</span>{" "}
+              <span className="hero-line"><em className="serif-em">always answering.</em></span>
             </h1>
             <p className="lede">
-              We engineer the software your business runs on, the AI that makes it
-              smarter, and the customer operations that keep it human — as one
-              connected system.
+              Lamdix gives you an embeddable AI chat widget, a portal to tune the
+              assistant, and an inbox to review every conversation — one script tag,
+              no codebase changes.
             </p>
             <div className="hero-actions">
-              <Link href="/contact" className="btn btn-teal">Start a project</Link>
-              <Link href="/services" className="link-arrow">Explore capabilities <Icon icon="ArrowRightSolid" size={14} /></Link>
+              <Link href="/pricing" className="btn btn-teal">See pricing</Link>
+              <Link href="/process" className="link-arrow">How it works <Icon icon="ArrowRightSolid" size={14} /></Link>
             </div>
             <div className="hero-bottom">
               <span className="scroll-hint">Scroll</span>
             </div>
           </div>
           <div className="sys-strip">
-            <Link href="/services/custom-software-development" className="sys-seg"><IconBox icon="Code1Solid" size={16} /><span><b>Software</b><span>Apps · APIs · data</span></span></Link>
-            <Link href="/services/ai-agents-and-chatbots" className="sys-seg"><IconBox icon="Gears3Solid" size={16} /><span><b>Intelligence</b><span>Agents · retrieval · eval</span></span></Link>
-            <Link href="/services/customer-support" className="sys-seg"><IconBox icon="Headphone1Solid" size={16} /><span><b>Operations</b><span>Support · quality</span></span></Link>
+            <Link href="/services/chat-widget" className="sys-seg"><IconBox icon="ChatBubble2Solid" size={16} /><span><b>Chat Widget</b><span>One script tag</span></span></Link>
+            <Link href="/services/prompt-studio" className="sys-seg"><IconBox icon="Gear1Solid" size={16} /><span><b>Prompt Studio</b><span>Behavior controls</span></span></Link>
+            <Link href="/services/conversation-inbox" className="sys-seg"><IconBox icon="Headphone1Solid" size={16} /><span><b>Inbox</b><span>Review chats</span></span></Link>
           </div>
         </div>
       </section>
@@ -97,8 +96,8 @@ export default function Home() {
         <div className="wrap">
           <Reveal>
             <div className="section-head">
-              <p className="eyebrow">Capabilities</p>
-              <h2 className="h2">Six disciplines, <em className="serif-em">one system.</em></h2>
+              <p className="eyebrow">What&apos;s included</p>
+              <h2 className="h2">One product, <em className="serif-em">four controls.</em></h2>
             </div>
           </Reveal>
           <div className="bento">
@@ -107,7 +106,7 @@ export default function Home() {
               return (
                 <Link href={`/services/${s.slug}`} key={s.slug} className={`bento-cell p-card p-edge ${cls}`}>
                   <span className="tint-img">
-                    <Image src={images[bentoImgs[i]].file} alt="" fill sizes="(max-width:860px) 100vw, 50vw" />
+                    <Image src={images[bentoImgs[i % bentoImgs.length]].file} alt="" fill sizes="(max-width:860px) 100vw, 50vw" />
                   </span>
                   <IconBox icon={serviceExtras[s.slug].icon} />
                   <h3 className="h3">{s.title}</h3>
@@ -123,11 +122,11 @@ export default function Home() {
         <div className="wrap">
           <Reveal>
             <div className="section-head">
-              <p className="eyebrow">The model</p>
-              <h2 className="h2">One connected <em className="serif-em">system.</em></h2>
+              <p className="eyebrow">The product model</p>
+              <h2 className="h2">Three layers, <em className="serif-em">one widget.</em></h2>
               <p className="lede" style={{ marginTop: 20 }}>
-                Software, intelligence, and operations are usually bought separately
-                and never quite connect. We design them as layers of a single system.
+                The embed, the assistant, and the inbox work together — small pieces
+                that stay easy to reason about and safe to deploy.
               </p>
             </div>
           </Reveal>
@@ -152,7 +151,7 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <p className="eyebrow">Principles</p>
-              <h2 className="h2">How we <em className="serif-em">work.</em></h2>
+              <h2 className="h2">How the <em className="serif-em">product works.</em></h2>
             </div>
           </Reveal>
           <div className="prin-grid">
@@ -172,7 +171,7 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <p className="eyebrow">Insights</p>
-              <h2 className="h2">Notes from <em className="serif-em">the practice.</em></h2>
+              <h2 className="h2">Notes on <em className="serif-em">chat &amp; AI.</em></h2>
             </div>
           </Reveal>
           <div className="insight-grid">

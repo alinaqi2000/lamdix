@@ -10,10 +10,10 @@ const ok = (name: string, cond: boolean, extra = "") =>
 
 const ROUTES = [
   "/", "/services",
-  "/services/custom-software-development",
-  "/services/ai-agents-and-chatbots",
-  "/services/customer-support",
-  "/services/cloud-and-product-engineering",
+  "/services/chat-widget",
+  "/services/prompt-studio",
+  "/services/conversation-inbox",
+  "/services/origin-security",
   "/industries",
   "/industries/ecommerce-retail",
   "/industries/healthcare",
@@ -163,13 +163,13 @@ for (const w of [320, 390, 768, 1440]) {
   await tabs.nth(0).focus();
   await page.keyboard.press("ArrowRight");
   let heading = await page.locator('[role="tabpanel"]:not([inert]) .system-text h3').textContent();
-  ok("ArrowRight selects next tab", heading === "The applied AI layer", `h3="${heading}"`);
+  ok("ArrowRight selects next tab", heading === "The prompt layer", `h3="${heading}"`);
   await page.keyboard.press("End");
   heading = await page.locator('[role="tabpanel"]:not([inert]) .system-text h3').textContent();
-  ok("End selects last tab", heading === "The customer operations layer", `h3="${heading}"`);
+  ok("End selects last tab", heading === "The review layer", `h3="${heading}"`);
   await page.keyboard.press("Home");
   heading = await page.locator('[role="tabpanel"]:not([inert]) .system-text h3').textContent();
-  ok("Home selects first tab", heading === "The product layer", `h3="${heading}"`);
+  ok("Home selects first tab", heading === "The embed layer", `h3="${heading}"`);
   const panels = await page.locator('[role="tabpanel"]').count();
   const controls = await page.evaluate(() =>
     [...document.querySelectorAll('[role="tab"]')].every((t) =>
@@ -267,9 +267,9 @@ for (const w of [320, 390, 768, 1440]) {
   const noscript = await page.locator("noscript").count();
   const tabText = await page.locator('[role="tabpanel"]').allTextContents();
   ok("no-JS hero + email reachable",
-    (heroText ?? "").includes("Build beyond") && emailVisible >= 1,
+    (heroText ?? "").includes("always answering") && emailVisible >= 1,
     `emailLinks=${emailVisible}`);
-  ok("no-JS all tab panels in SSR HTML", tabText.join(" ").includes("applied AI layer") && tabText.length === 3,
+  ok("no-JS all tab panels in SSR HTML", tabText.join(" ").includes("prompt layer") && tabText.length === 3,
     `panels=${tabText.length} noscript=${noscript}`);
   await ctx.close();
 }

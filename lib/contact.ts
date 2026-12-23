@@ -7,20 +7,19 @@ export const RATE_MAX_KEYS = 5000;
 export const TURNSTILE_TOKEN_MAX = 2048;
 
 export const SERVICE_ENUM = [
-  "custom-software-development",
-  "ai-agents-and-chatbots",
-  "customer-support",
-  "cloud-and-product-engineering",
+  "chat-widget",
+  "prompt-studio",
+  "conversation-inbox",
+  "origin-security",
   "not-sure",
 ] as const;
 
 export const BUDGET_ENUM = [
   "",
-  "under-1k",
-  "1k-5k",
-  "5k-25k",
-  "over-25k",
-  "ongoing",
+  "chatbot-starter",
+  "chatbot-growth",
+  "chatbot-scale",
+  "not-sure",
 ] as const;
 
 export const contactSchema = z.object({
